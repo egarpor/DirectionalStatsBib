@@ -6,12 +6,13 @@ Scans a BibTeX file for formatting inconsistencies, missing fields,
 duplicate entries, and other quality issues. No external dependencies.
 
 Usage:
-    python bibcheck.py [--bib FILE] [--fix] [--summary]
+    python bibcheck.py [--bib FILE] [--fix] [--summary] [--write-keymap CSV]
 
 Options:
-    --bib FILE    Path to .bib file (default: DirectionalStats.bib)
-    --fix         Write auto-fixed copy to FILE.fixed
-    --summary     Print only issue counts per code, not individual entries
+    --bib FILE            Path to .bib file (default: DirectionalStats.bib)
+    --fix                 Apply auto-fixes in place (review with git diff)
+    --summary             Print only issue counts per code, not individual entries
+    --write-keymap CSV    Write old,new rows with the keys suggested by W8
 
 Checks performed:
   E1  Duplicate citation keys
@@ -25,19 +26,22 @@ Checks performed:
   W4  @article has 'journal' but no 'fjournal'
   W5  Page range uses single dash instead of double dash   [auto-fix]
   W6  arXiv journal entry with non-arXiv DOI format
+  W7  Accent command not wrapped in braces                 [auto-fix]
+  W8  Citation key not in <Surname><Year><Keyword> format  [auto-fix]
   I1  Key year differs from year field by 1–2 years (preprint dating)
   I2  Legacy Springer BF-format DOI (often unresolvable)
   I3  @article has no DOI field
   I4  Field present but value is empty
-  I5  Citation key contains no 19xx/20xx year
 """
 
 from __future__ import annotations
 
+import csv
 import re
 import sys
 import argparse
-from collections import defaultdict
+import unicodedata
+from collections import Counter, defaultdict
 
 
 # ── Parser ─────────────────────────────────────────────────────────────────────
@@ -195,11 +199,11 @@ def _parse_text(text: str) -> list[dict]:
 # ── Checks ─────────────────────────────────────────────────────────────────────
 
 def check_duplicate_keys(entries: list[dict]) -> list[dict]:
-    """E1: Same citation key used more than once."""
+    """E1: Same citation key used more than once (BibTeX ignores case)."""
     issues: list[dict] = []
     seen: dict[str, int] = {}
     for e in entries:
-        k = e["key"]
+        k = e["key"].lower()
         if k in seen:
             issues.append(_issue("E1", e, f"Duplicate key (first at line {seen[k]})"))
         else:
@@ -384,6 +388,50 @@ def check_arxiv_consistency(entries: list[dict]) -> list[dict]:
     return issues
 
 
+# Accents: symbol (\'e, \'{e}), letter (\v{s}), and standalone letters (\o, \i)
+_SYM  = r"\\[`'\"^~=.]\s*(?:\{(?:\\[ij]|[A-Za-z])\}|\\[ij](?![A-Za-z])|[A-Za-z])"
+_LET  = r"\\[uvHckbdrt]\{(?:\\[ij]|[A-Za-z])\}"
+_WORD = r"\\(?:ss|aa|AA|ae|AE|oe|OE|[ijoOlL])(?![A-Za-z])"
+# Already braced | unbraced | standalone (eats the space TeX would swallow)
+_ACCENT = re.compile(rf"\{{({_SYM}|{_LET}|{_WORD})\}}|({_SYM}|{_LET})|({_WORD}) ?")
+
+
+def _brace_accent(m: re.Match) -> str:
+    acc = m.group(1) or m.group(2) or m.group(3)
+    if acc[1] in "`'\"^~=.":
+        acc = acc[:2] + re.sub(r"[\s{}]", "", acc[2:])
+    return "{" + acc + "}"
+
+
+def brace_accents(text: str) -> str:
+    r"""Wrap accents in braces so BibTeX treats them as special characters.
+
+    >>> brace_accents(r"Garc\'ia and \"{U}ber and Hu\v{s}")
+    'Garc{\\\'i}a and {\\"U}ber and Hu{\\v{s}}'
+    >>> brace_accents(r"Bacanl\i , S. and {\'e} and \textit{x}")
+    "Bacanl{\\i}, S. and {\\'e} and \\textit{x}"
+    """
+    return _ACCENT.sub(_brace_accent, text)
+
+
+def check_unbraced_accents(entries: list[dict]) -> list[dict]:
+    """W7: Accent command not wrapped in braces, e.g. \\'e instead of {\\'e}."""
+    issues: list[dict] = []
+    for e in entries:
+        for fname, fval in e["fields"].items():
+            if fname in ("url", "doi"):
+                continue
+            fixed = brace_accents(fval)
+            if fixed != fval:
+                changed = sorted({m.group(0).strip() for m in _ACCENT.finditer(fval)
+                                  if _brace_accent(m) != m.group(0)})
+                issues.append(
+                    _fixable("W7", e, f"{fname}: {', '.join(changed)}",
+                             fname, fval, fixed)
+                )
+    return issues
+
+
 _LEGACY_DOI = re.compile(r"^10\.\d+/bf[0-9]", re.IGNORECASE)
 
 
@@ -434,16 +482,128 @@ def check_empty_fields(entries: list[dict]) -> list[dict]:
     return issues
 
 
-_KEY_HAS_YEAR = re.compile(r"(?:19|20)\d{2}")
-
-
 def check_key_format(entries: list[dict]) -> list[dict]:
-    """I5: Citation key contains no 19xx/20xx year."""
-    issues: list[dict] = []
-    for e in entries:
-        if not _KEY_HAS_YEAR.search(e["key"]):
-            issues.append(_issue("I5", e, f"Key '{e['key']}' contains no year"))
-    return issues
+    """W8: Citation key not in <Surname><Year><Keyword> format."""
+    keys, fallback = suggest_keys(entries)
+    return [
+        _fixable("W8", entries[i], f"Key not <Surname><Year><Keyword>  →  '{k}'"
+                 + ("  (letter fallback)" if i in fallback else ""),
+                 "key", entries[i]["key"], k, line=entries[i]["line"])
+        for i, k in keys.items()
+    ]
+
+
+# ── Keys ───────────────────────────────────────────────────────────────────────
+
+# Exempt keys: the sorting sentinel and the key recommended by the DLMF
+_KEEP_KEYS = frozenset({"zzz", "NIST:DLMF"})
+_KEY_RE = re.compile(r"^[A-Z][A-Za-z]*\d{4}[A-Z][A-Za-z0-9]*$")
+
+# Title words never used as keywords: function words, name particles,
+# non-English articles, and generic words that do not identify a work
+_STOP = frozenset("""
+a an the of on in for to with and or by from at as into onto via upon over
+under about among between through within without against toward towards
+its their this that these those is are be
+von van de der den di du le la
+un une una el los las les des del et y und die das zur zum sur uber il
+new note notes some remark remarks comment comments certain further more
+recent advances use using statistical statistics analysis general study
+studies introduction approach method methods problem problems class family
+properties contribution contributions theory data
+""".split())
+
+
+def _ascii(s: str) -> str:
+    """Strip LaTeX accents, macros, math markup, and possessives from s."""
+    s = re.sub(r"\\[`'^\"~=.]|\\[uvHckrbdt](?=[{ ])", "", s)
+    s = re.sub(r"\\(aa|AA|ae|AE|oe|OE|ss|o|O|l|L|i|j)(?![A-Za-z])", r"\1", s)
+    s = re.sub(r"\\[A-Za-z]+", " ", s)
+    s = re.sub(r"[$_^]", "", s)
+    s = re.sub(r"'s\b", "", s)
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    return s.replace("{", "").replace("}", "")
+
+
+def _camel(s: str) -> str:
+    r"""Join the alphanumeric parts of s, each with its first letter capitalized.
+
+    >>> _camel("Garc\\'ia-Portugu\\'es"), _camel("von Mises"), _camel("{\\o}")
+    ('GarciaPortugues', 'VonMises', 'O')
+    """
+    return "".join(p[:1].upper() + p[1:]
+                   for p in re.split(r"[^A-Za-z0-9]+", _ascii(s)))
+
+
+def _key_parts(e: dict) -> tuple[str, list[str]]:
+    """Return <Surname><Year> and the candidate keywords from the title."""
+    f = e["fields"]
+    name = (f.get("author") or f.get("editor") or "").split(" and ")[0].strip()
+    if "," in name:
+        name = name.split(",")[0]
+    elif not name.startswith("{"):
+        name = name.split()[-1] if name else ""
+    words = [w for w in map(_camel, _ascii(f.get("title", "")).split())
+             if w and w.lower() not in _STOP]
+    # The keyword must not start with a digit, as it follows the year
+    while words and words[0][0].isdigit():
+        words.pop(0)
+    return _camel(name) + re.sub(r"\D", "", f.get("year", "")), words
+
+
+def suggest_keys(entries: list[dict]) -> tuple[dict[int, str], set[int]]:
+    r"""Suggest <Surname><Year><Keyword> keys for the non-conforming entries.
+
+    Conforming keys are frozen. Keys are compared lowercased, as BibTeX keys
+    are case-insensitive. Colliding suggestions append their first remaining
+    title word not shared by all the colliders; a letter suffix is the last
+    resort. Returns {entry index: key} and the indexes with a letter suffix.
+
+    >>> E = [{"key": k, "fields": {"author": a, "year": "1975", "title": t}}
+    ...      for k, a, t in [
+    ...      ("Mardia1975c", "Mardia, K. V.", "Algorithm AS 81: circular"),
+    ...      ("Mardia1975e", "Mardia, K. V.", "Algorithm AS 80: spherical"),
+    ...      ("Mardia1975Algorithm", "Mardia, K. V.", "Algorithm"),
+    ...      ("Mises", "von Mises, R.", "\\\"{U}ber die Ganzzahligkeit")]]
+    >>> suggest_keys(E)
+    ({0: 'Mardia1975Algorithm81', 1: 'Mardia1975Algorithm80', 3: 'VonMises1975Ganzzahligkeit'}, set())
+    """
+    taken = {e["key"].lower() for e in entries
+             if e["key"] in _KEEP_KEYS or _KEY_RE.match(e["key"])}
+    todo: dict[int, tuple[str, list[str], list[str]]] = {}
+    for i, e in enumerate(entries):
+        if e["key"].lower() not in taken:
+            base, words = _key_parts(e)
+            todo[i] = (base, words[:1], words[1:])
+    fallback: set[int] = set()
+
+    while True:
+        cands = {i: (b + "".join(c)).lower() for i, (b, c, _) in todo.items()}
+        count = Counter(cands.values())
+        clashes: dict[str, list[int]] = defaultdict(list)
+        for i, cand in cands.items():
+            if count[cand] > 1 or cand in taken:
+                clashes[cand].append(i)
+        if not clashes:
+            return {i: b + "".join(c) for i, (b, c, _) in todo.items()}, fallback
+
+        moved = False
+        for ids in clashes.values():
+            # Words shared by all the colliders do not disambiguate them
+            shared = set.intersection(*(set(todo[i][2]) for i in ids)) \
+                if len(ids) > 1 else set()
+            for i in ids:
+                b, c, rest = todo[i]
+                rest = [w for w in rest if w not in shared]
+                if rest:
+                    todo[i] = (b, c + rest[:1], rest[1:])
+                    moved = True
+        if not moved:
+            for ids in clashes.values():
+                for j, i in enumerate(ids):
+                    b, c, _ = todo[i]
+                    todo[i] = (b, c + ["abcdefghijklmnopqrstuvwxyz"[j % 26]], [])
+                    fallback.add(i)
 
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
@@ -487,11 +647,12 @@ _DESCRIPTIONS: dict[str, str] = {
     "W4": "Article missing fjournal field",
     "W5": "Page range with single dash  [auto-fix]",
     "W6": "arXiv entry with non-arXiv DOI format",
+    "W7": "Accent command not wrapped in braces  [auto-fix]",
+    "W8": "Key not in <Surname><Year><Keyword> format  [auto-fix]",
     "I1": "Key year mismatch 1–2 years (preprint dating — usually expected)",
     "I2": "Legacy BF-format DOI (may be unresolvable)",
     "I3": "Article missing DOI",
     "I4": "Empty field value",
-    "I5": "Citation key has no year",
 }
 
 
@@ -561,7 +722,9 @@ def apply_fixes(filepath: str, fixable_issues: list[dict]) -> str:
         if 0 <= idx < len(lines):
             line = lines[idx]
             for old, new in repls:
-                line = line.replace(f"{{{old}}}", f"{{{new}}}", 1)
+                # {old} is a field value, {old, an entry key
+                line = re.sub(r"\{" + re.escape(old) + r"(?=[},])",
+                              lambda _: "{" + new, line, count=1)
             lines[idx] = line
 
     return "".join(lines)
@@ -580,6 +743,7 @@ _ALL_CHECKS = [
     check_missing_fjournal,
     check_page_format,
     check_arxiv_consistency,
+    check_unbraced_accents,
     check_legacy_dois,
     check_missing_dois,
     check_empty_fields,
@@ -596,9 +760,11 @@ def main() -> int:
     ap.add_argument("--bib",     default="DirectionalStats.bib",
                     help="BibTeX file to check (default: DirectionalStats.bib)")
     ap.add_argument("--fix",     action="store_true",
-                    help="Write auto-fixed copy to FILE.fixed")
+                    help="Apply auto-fixes in place (review with git diff)")
     ap.add_argument("--summary", action="store_true",
                     help="Print only counts per issue code")
+    ap.add_argument("--write-keymap", metavar="CSV",
+                    help="Write old,new rows with the keys suggested by W8")
     args = ap.parse_args()
 
     entries = parse_bib(args.bib)
@@ -613,14 +779,26 @@ def main() -> int:
         fixable = [i for i in all_issues if i.get("fixable")]
         if fixable:
             fixed_content = apply_fixes(args.bib, fixable)
-            out_path = args.bib + ".fixed"
-            with open(out_path, "w", encoding="utf-8") as fh:
+            with open(args.bib, "w", encoding="utf-8") as fh:
                 fh.write(fixed_content)
-            print(f"Fixed copy written to: {out_path}")
-            print(f"Review the changes, then apply with:")
-            print(f"  mv {out_path} {args.bib}")
+            counts = Counter(i["code"] for i in fixable)
+            print(f"Fixed {len(fixable)} issue(s) in place: "
+                  + ", ".join(f"[{c}] {n}" for c, n in sorted(counts.items())))
+            # New keys must be visible even with --summary
+            for i in fixable:
+                if i["code"] == "W8":
+                    print(f"  {i['old_value']}  →  {i['new_value']}")
+            print("Review the changes with: git diff")
         else:
             print("No auto-fixable issues found.")
+
+    if args.write_keymap:
+        keys, fallback = suggest_keys(entries)
+        with open(args.write_keymap, "w", encoding="utf-8", newline="") as fh:
+            csv.writer(fh, lineterminator="\n").writerows(
+                (entries[i]["key"], k) for i, k in keys.items())
+        print(f"Keymap written to: {args.write_keymap}  ({len(keys)} keys, "
+              f"{len(fallback)} with letter fallback)")
 
     has_errors = any(i["code"].startswith("E") for i in all_issues)
     return 1 if has_errors else 0

@@ -21,9 +21,9 @@ You are most welcome to contribute the details of any paper related to Direction
 If you found `DirectionalStats.bib` useful, you may consider citing the *Test* paper:
 
 ```
-@article{Pewsey2021,
+@article{Pewsey2021Directional,
 	title        = {Recent advances in directional statistics},
-	author       = {Pewsey, A. and Garc\'ia-Portugu\'es, E.},
+	author       = {Pewsey, A. and Garc{\'i}a-Portugu{\'e}s, E.},
 	year         = {2021},
 	journal      = {Test},
 	fjournal     = {Test},

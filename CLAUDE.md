@@ -19,21 +19,17 @@ python bibcheck.py
 
 Use `--summary` for a compact count-only view.
 
-### Auto-fix safe issues
-
-```bash
-python bibcheck.py --fix
-# Review DirectionalStats.bib.fixed, then:
-mv DirectionalStats.bib.fixed DirectionalStats.bib
-```
-
-Auto-fixable issues (E4, W5) are always safe to apply without human review.
-
-### After fixing, re-tidy formatting
+### Clean (single command)
 
 ```bash
 ./bibclean.sh
+git diff   # review
 ```
+
+It applies the auto-fixes in place (`bibcheck.py --summary --fix`), then sorts
+and formats with bibtex-tidy. The auto-fixes (E4, W5, W7, W8) are always safe
+to apply without human review: W8 renames only keys not yet in
+`<Surname><Year><Keyword>` format, i.e., new entries, and prints `old → new`.
 
 ---
 
@@ -44,19 +40,20 @@ Auto-fixable issues (E4, W5) are always safe to apply without human review.
 | E1 | Error | Duplicate citation key | Fix manually — keep the more complete entry |
 | E2 | Error | Same DOI in two entries | Investigate — usually one entry is wrong or a duplicate |
 | E3 | Error | Missing required field | Add the field |
-| E4 | Error | DOI has URL prefix | Auto-fix with `--fix` |
+| E4 | Error | DOI has URL prefix | Auto-fix with `./bibclean.sh` |
 | E5 | Error | Field duplicated within entry | Remove duplicate |
 | W1 | Warning | Key year differs from year field by >2 | Check whether the key or the year is wrong |
 | W2 | Warning | Same journal abbreviation → different fjournal | Unify the fjournal value |
 | W3 | Warning | Same fjournal → different journal abbreviation | Unify the journal abbreviation |
 | W4 | Warning | Article has journal but no fjournal | Add the full journal name |
-| W5 | Warning | Page range with single dash | Auto-fix with `--fix` |
+| W5 | Warning | Page range with single dash | Auto-fix with `./bibclean.sh` |
 | W6 | Warning | arXiv entry with non-arXiv DOI | Use `10.48550/arXiv.XXXX.XXXXX` format |
+| W7 | Warning | Accent command not wrapped in braces | Auto-fix with `./bibclean.sh` |
+| W8 | Warning | Key not in `<Surname><Year><Keyword>` format | Auto-fix with `./bibclean.sh` |
 | I1 | Info | Key year ± 1–2 years | Usually expected (preprint → published); skip unless clearly wrong |
 | I2 | Info | Legacy BF-format DOI | Verify by visiting `https://doi.org/<doi>`; remove if 404 |
 | I3 | Info | Article missing DOI | Look up the DOI and add it |
 | I4 | Info | Non-placeholder field is empty | Investigate and fill in or remove |
-| I5 | Info | Key has no year component | Rename key to include year |
 
 ---
 
@@ -73,11 +70,25 @@ publisher, address, series, volume, number, pages, editor, edition, note, url, d
 
 ### Citation key format
 
-`LastnameYYYY` — first author's surname + 4-digit publication year.
-Suffixes `a`, `b`, … disambiguate multiple works by the same author in the same year.
+`<Surname><Year><Keyword>` (since v2.0), e.g. `Mardia1999Directional`,
+`GarciaPortugues2023ProjectionBased`, `VonMises1918Ganzzahligkeit`:
 
-Preprints often use the submission year in the key; the `year` field holds the
-final publication year. A mismatch up to 2 years (I1) is normal and expected.
+- `Surname`: first author's (or first editor's) full surname, ASCII, accents
+  stripped, each part capitalized and joined (`Garc{\'i}a-Portugu{\'e}s` →
+  `GarciaPortugues`, `von Mises` → `VonMises`).
+- `Year`: the 4-digit `year` field when the key is created.
+- `Keyword`: first title word not in `_STOP` (function words, name particles,
+  generic words such as *new*, *note*, *statistical*, *analysis*), capitalized;
+  hyphenated compounds are joined (`GoodnessOfFit`).
+- Collisions (case-insensitive) append the first title word not shared by all
+  colliders (`Lo1977ExponentialCircle`); a letter suffix is the last resort.
+- Exempt keys: `zzz` (sorting sentinel) and `NIST:DLMF` (official DLMF key).
+
+New entries may use any placeholder key (e.g. `new1`): `./bibclean.sh` assigns
+the final one (W8). Keys are frozen once they conform: do not rename them after
+correcting the author, title, or year. Hence a preprint key keeps its year
+after publication (W1/I1 then flag it, which is expected). `keymap-v1-v2.csv`
+maps the v1 keys (`SurnameYYYY[a-f]`) to v2.0.
 
 ### Journal fields
 
@@ -96,9 +107,11 @@ first author surname. `bibtex-tidy` handles this automatically.
 
 ### Special characters
 
-Use LaTeX encoding throughout: `\'e`, `\"{o}`, `\c{c}`, etc.
-Do **not** use Unicode directly. The file header declares `% Encoding: UTF-8`
-but all non-ASCII characters should be represented in LaTeX notation.
+Use LaTeX encoding throughout, with the whole accent braced: `{\'e}`, `{\"o}`,
+`{\c{c}}`, `{\o}`, `{\i}` (W7). Braced, BibTeX treats the accent as one special
+character, so sorting, initials, labels, and case changes keep it with its
+letter (https://tex.stackexchange.com/a/57745). Write `{\'i}`, not `{\'\i}`.
+Do **not** use Unicode directly: the file is pure ASCII, even in `@comment`.
 
 ### DOIs
 
