@@ -767,21 +767,21 @@ Banerjee, A., Dhillon, I., Ghosh, J., and Sra, S. (2003).
 \newblock \href {http://dx.doi.org/10.1145/956750.956757}
   {\path{doi:10.1145/956750.956757}}.
 
+\bibitem[Banerjee et~al., 2009]{Banerjee2009Text}
+Banerjee, A., Dhillon, I., Ghosh, J., and Sra, S. (2009).
+\newblock Text clustering with mixture of von {M}ises-{F}isher distributions.
+\newblock In Srivastava, A.~N. and Sahami, M. (Eds.), {\em Text Mining},
+  Chapman \& Hall/CRC Data Mining and Knowledge Discovery Series, pp. 121--153.
+  CRC Press, New York.
+\newblock \href {http://dx.doi.org/10.1201/9781420059458}
+  {\path{doi:10.1201/9781420059458}}.
+
 \bibitem[Banerjee et~al., 2005a]{Banerjee2005ClusteringUnit}
 Banerjee, A., Dhillon, I.~S., Ghosh, J., and Sra, S. (2005a).
 \newblock Clustering on the unit hypersphere using von {M}ises-{F}isher
   distributions.
 \newblock {\em Journal of Machine Learning Research}, 6(46):1345--1382.
 \newblock URL: \url{https://jmlr.org/papers/v6/banerjee05a.html}.
-
-\bibitem[Banerjee et~al., 2009]{Banerjee2009Text}
-Banerjee, A., Dhillon, I.~S., Ghosh, J., and Sra, S. (2009).
-\newblock Text clustering with mixture of von {M}ises-{F}isher distributions.
-\newblock In Srivastava, A.~N. and Sahami, M. (Eds.), {\em Text Mining},
-  Chapman \& Hall/CRC Data Mining and Knowledge Discovery Series, pp. 151--184.
-  CRC Press, New York.
-\newblock \href {http://dx.doi.org/10.1201/9781420059458}
-  {\path{doi:10.1201/9781420059458}}.
 
 \bibitem[Banerjee et~al., 2005b]{Banerjee2005ClusteringBregman}
 Banerjee, A., Merugu, S., Dhillon, I.~S., and Ghosh, J. (2005b).
@@ -858,19 +858,19 @@ Barker, D., Huang, X.-Y., Liu, Z., Aulign{\'e}, T., Zhang, X., Rugg, S.,
 \newblock \href {http://dx.doi.org/10.1175/bams-d-11-00167.1}
   {\path{doi:10.1175/bams-d-11-00167.1}}.
 
-\bibitem[Barndorff-Nielsen, 1978]{BarndorffNielsen1978Hyperbolic}
-Barndorff-Nielsen, O.~E. (1978).
-\newblock Hyperbolic distributions and distributions on hyperbolae.
-\newblock {\em Scandinavian Journal of Statistics}, 5(3):151--157.
-
 \bibitem[Barndorff-Nielsen et~al., 1982]{BarndorffNielsen1982Exponential}
-Barndorff-Nielsen, O.~E., Bl{\ae}sild, P., Jensen, J.~L., and J{\o}rgensen, B.
+Barndorff-Nielsen, O., Bl{\ae}sild, P., Jensen, J.~L., and J{\o}rgensen, B.
   (1982).
 \newblock Exponential transformation models.
 \newblock {\em Proceedings of the Royal Society of London. Series A,
   Mathematical and Physical Sciences}, 379(1776):41--65.
 \newblock \href {http://dx.doi.org/10.1098/rspa.1982.0004}
   {\path{doi:10.1098/rspa.1982.0004}}.
+
+\bibitem[Barndorff-Nielsen, 1978]{BarndorffNielsen1978Hyperbolic}
+Barndorff-Nielsen, O.~E. (1978).
+\newblock Hyperbolic distributions and distributions on hyperbolae.
+\newblock {\em Scandinavian Journal of Statistics}, 5(3):151--157.
 
 \bibitem[Barnett et~al., 2025]{Barnett2025Season}
 Barnett, A., Baker, P., and Hughes, O. (2025).
@@ -1334,7 +1334,7 @@ Bhattacharyya, G.~K. and Johnson, R.~A. (1969).
   {\path{doi:10.1093/biomet/56.2.446}}.
 
 \bibitem[Bijral et~al., 2007]{Bijral2007Mixture}
-Bijral, A., Breitenbach, M., and Grudic, G.~Z. (2007).
+Bijral, A.~S., Breitenbach, M., and Grudic, G. (2007).
 \newblock Mixture of {W}atson distributions: a generative model for
   hyperspherical embeddings.
 \newblock In Meila, M. and Shen, X. (Eds.), {\em Proceedings of the Eleventh
@@ -2740,12 +2740,6 @@ Dette, H. and Wiens, D.~P. (2009).
 \newblock \href {http://dx.doi.org/10.17877/DE290R-284}
   {\path{doi:10.17877/DE290R-284}}.
 
-\bibitem[Dhillon and Sra, 2003]{Dhillon2003Modeling}
-Dhillon, I. and Sra, S. (2003).
-\newblock Modeling data using directional distributions.
-\newblock Technical Report TR-03-06, Department of Computer Sciences,
-  University of Texas at Austin.
-
 \bibitem[Dhillon et~al., 2003]{Dhillon2003Diametrical}
 Dhillon, I.~S., Marcotte, E.~M., and Roshan, U. (2003).
 \newblock Diametrical clustering for identifying anti-correlated gene clusters.
@@ -2759,6 +2753,12 @@ Dhillon, I.~S. and Modha, D.~S. (2001).
 \newblock {\em Machine Learning}, 42(1--2):143--175.
 \newblock \href {http://dx.doi.org/10.1023/A:1007612920971}
   {\path{doi:10.1023/A:1007612920971}}.
+
+\bibitem[Dhillon and Sra, 2003]{Dhillon2003Modeling}
+Dhillon, I.~S. and Sra, S. (2003).
+\newblock Modeling data using directional distributions.
+\newblock Technical Report TR-03-06, Department of Computer Sciences,
+  University of Texas at Austin.
 
 \bibitem[Di~Marzio et~al., 2014a]{DiMarzio2014Local}
 Di~Marzio, M., Fensore, S., Panzera, A., and Taylor, C.~C. (2014a).
@@ -3450,7 +3450,7 @@ Farebrother, R.~W. (1995).
   Probability and Statistics}, pp. 135--139, Utrecht. VSP.
 
 \bibitem[Farrell et~al., 1966]{Farrell1966Least}
-Farrell, J.~L., Stuelpnagel, J.~C., Wessner, R.~H., Velman, J.~R., and Brook,
+Farrell, J.~L., Stuelpnagel, J.~C., Wessner, R.~H., Velman, J.~R., and Brock,
   J.~E. (1966).
 \newblock A least squares estimate of satellite attitude, solutions to
   {P}roblem 65.1.
@@ -5066,7 +5066,7 @@ Healy, D.~M. and Kim, P.~T. (1996).
   {\path{doi:10.1214/aos/1033066208}}.
 
 \bibitem[Healy et~al., 1998]{Healy1998Spherical}
-Healy, D. M.~J., Hendriks, H., and Kim, P.~T. (1998).
+Healy, Jr., D.~M., Hendriks, H., and Kim, P.~T. (1998).
 \newblock Spherical deconvolution.
 \newblock {\em Journal of Multivariate Analysis}, 67(1):1--22.
 \newblock \href {http://dx.doi.org/10.1006/jmva.1998.1757}
@@ -5328,7 +5328,7 @@ Ho, S.~C. (1984).
 \newblock PhD thesis, University of Minnesota.
 
 \bibitem[Hodges, 1955]{Hodges1955Bivariate}
-Hodges, J.~L. (1955).
+Hodges, Jr., J.~L. (1955).
 \newblock A bivariate sign test.
 \newblock {\em Annals of Mathematical Statistics}, 26(3):523--527.
 \newblock \href {http://dx.doi.org/10.1214/aoms/1177728498}
@@ -5874,9 +5874,9 @@ Jaynes, E.~T. (1957).
 
 \bibitem[Jensen, 1959]{Jensen1959Daily}
 Jensen, H. (1959).
-\newblock Daily determinations of the microseismic direction in {C}openhagen
+\newblock Daily determinations of the microseismic direction in {K}{\o}benhavn
   during the {IGY} 1958.
-\newblock Technical Report~38, Meddelelser fra Dansk Geologisk Forening.
+\newblock Technical Report~38, Geod{\ae}tisk Institut, Copenhagen.
 
 \bibitem[Jensen, 1981]{Jensen1981Hyperboloid}
 Jensen, J.~L. (1981).
@@ -6391,9 +6391,9 @@ Karcher, H. (2014).
 
 \bibitem[Karmaker, 2016]{Karmaker2016Circular}
 Karmaker, S.~C. (2016).
-\newblock {\em On Some Circular Distributions Induced by Inverse Stereographic
-  Projection}.
-\newblock PhD thesis, Concordia University.
+\newblock On some circular distributions induced by inverse stereographic
+  projection.
+\newblock Master's thesis, Concordia University.
 
 \bibitem[Karney, 2013]{Karney2013Algorithms}
 Karney, C. F.~F. (2013).
@@ -6684,8 +6684,7 @@ Kent, J.~T., Bhattacharjee, S., Hussein, I.~I., and Jah, M. (2018b).
 
 \bibitem[Kent et~al., 2017b]{Kent2017AnglesOnly}
 Kent, J.~T., Bhattacharjee, S., Hussein, I.~I., and Jah, M.~K. (2017b).
-\newblock Angles-only data association using directional discrimination
-  analysis.
+\newblock Angles-only data association using directional discriminant analysis.
 \newblock In McMahon, J.~W., Guo, Y., Leve, F.~A., and Sims, J.~A. (Eds.), {\em
   Spaceflight Mechanics 2017}, volume 160 of {\em Advances in the Astronautical
   Sciences Series}, pp. 1287--1293, San Diego. Univelt.
@@ -7226,7 +7225,7 @@ Kurz, G., Gilitschenski, I., and Hanebeck, U.~D. (2016b).
   {\path{doi:10.1109/lsp.2016.2529854}}.
 
 \bibitem[Kurz et~al., 2014d]{Kurz2014Recursive}
-Kurz, G., Gilitschenski, I., Julier, S.~J., and Hanebeck, U.~D. (2014d).
+Kurz, G., Gilitschenski, I., Julier, S., and Hanebeck, U.~D. (2014d).
 \newblock Recursive {B}ingham filter for directional estimation involving 180
   degree symmetry.
 \newblock {\em Journal of Advances in Information Fusion}, 9(2):90--105.
@@ -8419,7 +8418,7 @@ Mardia, K.~V. (1979).
 Mardia, K.~V. (1980).
 \newblock Discussion of ``{S}imulating the ley hunter''.
 \newblock {\em Journal of the Royal Statistical Society, Series A (General)},
-  143(2):109--140.
+  143(2):137.
 \newblock \href {http://dx.doi.org/10.2307/2981985}
   {\path{doi:10.2307/2981985}}.
 
@@ -9455,15 +9454,6 @@ Newcomb, S. (1881).
 \newblock \href {http://dx.doi.org/10.2307/2369148}
   {\path{doi:10.2307/2369148}}.
 
-\bibitem[Ngoc, 2018]{Ngoc2018Noisy}
-Ngoc, T. M.~P. (2018).
-\newblock Noisy directional data.
-\newblock In Ley, C. and Verdebout, T. (Eds.), {\em Applied Directional
-  Statistics}, Chapman \& Hall/CRC Interdisciplinary Statistics Series, pp.
-  95--110. CRC Press, Boca Raton.
-\newblock \href {http://dx.doi.org/10.1201/9781315228570-13}
-  {\path{doi:10.1201/9781315228570-13}}.
-
 \bibitem[Nicosia et~al., 2017]{Nicosia2017Hidden}
 Nicosia, A., Duchesne, T., Rivest, L.-P., and Fortin, D. (2017).
 \newblock A general hidden state random walk model for animal movement.
@@ -9577,12 +9567,7 @@ Oden, N.~L. (1993).
 Okumura, H. (1997).
 \newblock Cardinal {$B$} splines and circular data.
 \newblock In Elaydi, S., Gy{\H{o}}ri, I., and Ladas, G. (Eds.), {\em Advances
-  in Difference Equations}, pp. 473--480, Amsterdam. Gordon and Breach.
-
-\bibitem[Oliveira, 2013]{Oliveira2013NonparametricDensity}
-Oliveira, M. (2013).
-\newblock {\em Nonparametric Circular Methods for Density and Regression}.
-\newblock PhD thesis, University of Santiago de Compostela.
+  in Difference Equations}, pp. 473--480, Langhorne. Gordon and Breach.
 
 \bibitem[Oliveira et~al., 2012]{Oliveira2012PlugIn}
 Oliveira, M., Crujeiras, R.~M., and Rodr{\'i}guez-Casal, A. (2012).
@@ -9612,6 +9597,11 @@ Oliveira, M., Crujeiras, R.~M., and Rodr{\'i}guez-Casal, A. (2014b).
 \newblock {\em Journal of Statistical Software}, 61(9):1--26.
 \newblock \href {http://dx.doi.org/10.18637/jss.v061.i09}
   {\path{doi:10.18637/jss.v061.i09}}.
+
+\bibitem[Oliveira~P{\'e}rez, 2013]{Oliveira2013NonparametricDensity}
+Oliveira~P{\'e}rez, M. (2013).
+\newblock {\em Nonparametric Circular Methods for Density and Regression}.
+\newblock PhD thesis, University of Santiago de Compostela.
 
 \bibitem[Oliveira-Santos et~al., 2013]{OliveiraSantos2013Conditional}
 Oliveira-Santos, L. G.~R., Zucco, C.~A., and Agostinelli, C. (2013).
@@ -10205,6 +10195,15 @@ Pfaff, F., Li, K., and Hanebeck, U.~D. (2020c).
 \newblock \href {http://dx.doi.org/10.1016/j.ifacol.2020.12.031}
   {\path{doi:10.1016/j.ifacol.2020.12.031}}.
 
+\bibitem[Pham~Ngoc, 2018]{Ngoc2018Noisy}
+Pham~Ngoc, T.~M. (2018).
+\newblock Noisy directional data.
+\newblock In Ley, C. and Verdebout, T. (Eds.), {\em Applied Directional
+  Statistics}, Chapman \& Hall/CRC Interdisciplinary Statistics Series, pp.
+  95--110. CRC Press, Boca Raton.
+\newblock \href {http://dx.doi.org/10.1201/9781315228570-13}
+  {\path{doi:10.1201/9781315228570-13}}.
+
 \bibitem[Pham~Ngoc, 2019]{PhamNgoc2019Adaptive}
 Pham~Ngoc, T.~M. (2019).
 \newblock Adaptive optimal kernel density estimation for directional data.
@@ -10431,18 +10430,18 @@ Purkayastha, S. (1991).
   maximum likelihood characterization.
 \newblock {\em Sankhy{\=a}, Series A}, 53(1):70--83.
 
-\bibitem[Purkayastha, 1992]{Purkayastha1992Maximum}
-Purkayastha, S. (1992).
-\newblock Maximum likelihood characterization of the von {M}ises-{F}isher
-  matrix distribution.
-\newblock {\em Sankhy{\=a}, Series A}, 54(1):123--127.
-
 \bibitem[Purkayastha, 1995]{Purkayastha1995Almost}
 Purkayastha, S. (1995).
 \newblock An almost sure representation of sample circular median.
 \newblock {\em Journal of Statistical Planning and Inference}, 46(1):77--91.
 \newblock \href {http://dx.doi.org/10.1016/0378-3758(94)00092-a}
   {\path{doi:10.1016/0378-3758(94)00092-a}}.
+
+\bibitem[Purkayastha and Mukerjee, 1992]{Purkayastha1992Maximum}
+Purkayastha, S. and Mukerjee, R. (1992).
+\newblock Maximum likelihood characterization of the von {M}ises-{F}isher
+  matrix distribution.
+\newblock {\em Sankhy{\=a}, Series A}, 54(1):123--127.
 
 \bibitem[Pycke, 2007a]{Pycke2007Decomposition}
 Pycke, J.-R. (2007a).
@@ -11701,7 +11700,7 @@ Shimizu, K. and Iida, K. (2002).
   {\path{doi:10.1081/sta-120003131}}.
 
 \bibitem[Shimizu and Wang, 2013]{Shimizu2013Directional}
-Shimizu, K. and Wang, M.-Z. (2013).
+Shimizu, K. and Wang, M. (2013).
 \newblock Use of directional statistics in environmental science.
 \newblock {\em Proceedings of the Institute of Statistical Mathematics},
   61(2):289--305.
@@ -12898,7 +12897,7 @@ Watamori, Y. and Kakimizu, O. (1996).
 \bibitem[Waterman, 1963]{Waterman1963Spatial}
 Waterman, T.~H. (1963).
 \newblock The analysis of spatial orientation.
-\newblock In Autrum, H., B{\"u}nning, E., Frisch, K.~v., Hadorn, E., K{\"u}hn,
+\newblock In Autrum, H., B{\"u}nning, E., von Frisch, K., Hadorn, E., K{\"u}hn,
   A., Mayr, E., Pirson, A., Straub, J., Stubbe, H., and Weidel, W. (Eds.), {\em
   Orientierung der {T}iere / Animal Orientation}, volume~26 of {\em Ergebnisse
   der Biologie / Advances in Biology}, pp. 98--117. Springer, Berlin.
