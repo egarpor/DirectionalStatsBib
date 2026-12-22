@@ -42,6 +42,8 @@ to apply without human review: W8 renames only keys not yet in
 | E3 | Error | Missing required field | Add the field |
 | E4 | Error | DOI has URL prefix | Auto-fix with `./bibclean.sh` |
 | E5 | Error | Field duplicated within entry | Remove duplicate |
+| E6 | Error | Non-ASCII character, even in `@comment` | Use the LaTeX encoding |
+| E7 | Error | Key of `authors.csv` or `keymap-v1-v2.csv` not in the bib | Update the CSV file, or restore the key |
 | W1 | Warning | Key year differs from year field by >2 | Check whether the key or the year is wrong |
 | W2 | Warning | Same journal abbreviation → different fjournal | Unify the fjournal value |
 | W3 | Warning | Same fjournal → different journal abbreviation | Unify the journal abbreviation |
@@ -50,11 +52,14 @@ to apply without human review: W8 renames only keys not yet in
 | W6 | Warning | arXiv entry with non-arXiv DOI | Use `10.48550/arXiv.XXXX.XXXXX` format |
 | W7 | Warning | Accent command not wrapped in braces | Auto-fix with `./bibclean.sh` |
 | W8 | Warning | Key not in `<Surname><Year><Keyword>` format | Auto-fix with `./bibclean.sh` |
+| W9 | Warning | Nearly identical journal, publisher, or series names | Unify them, unless they are really different |
+| W10 | Warning | Possible typo in a title | Fix it; if the word is right, add it to `_TITLE_OK` in `bibcheck.py` |
+| W11 | Warning | Name in `authors.csv` that its entry does not have | Update `applied_name` (and `bib_name`) in `authors.csv` |
 | I1 | Info | Key year ± 1–2 years | Usually expected (preprint → published); skip unless clearly wrong |
-| I2 | Info | Legacy BF-format DOI | Verify by visiting `https://doi.org/<doi>`; remove if 404 |
 | I3 | Info | Article missing DOI | Look up the DOI and add it |
 | I4 | Info | Non-placeholder field is empty | Investigate and fill in or remove |
 | I5 | Info | Given names are only initials | Look up the full names; leave them if unknown |
+| I6 | Info | Article without volume or pages, or chapter or paper without pages | Look them up; leave them if there are none |
 
 ---
 
@@ -136,8 +141,8 @@ Do **not** use Unicode directly: the file is pure ASCII, even in `@comment`.
 
 - Bare DOI only — no `https://doi.org/` prefix.
 - All lowercase preferred, though mixed case is acceptable.
-- Legacy Springer BF-format DOIs (`10.1007/bf…`) often do not resolve for
-  publications from the 1980s–1990s. Verify before removing.
+- Legacy Springer BF-format DOIs (`10.1007/bf…`) are fine: all the ones in the
+  bib are registered in Crossref.
 
 ## Files
 
@@ -146,6 +151,7 @@ Do **not** use Unicode directly: the file is pure ASCII, even in `@comment`.
 | `DirectionalStats.bib` | Main bibliography (edit this) |
 | `bibcheck.py` | Quality checker / auto-fixer |
 | `bibclean.sh` | Applies the bibcheck.py auto-fixes, then sorts and formats with bibtex-tidy |
+| `.github/workflows/bibcheck.yml` | Runs `bibcheck.py` on every push and pull request; fails on errors (E) only |
 | `processing.R` | R utilities: journal consistency, missing DOIs |
 | `other-bibs/` | Derived subset files (do not edit directly) |
 | `authors.csv` | Full author names and their sources |

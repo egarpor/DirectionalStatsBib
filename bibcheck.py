@@ -20,6 +20,8 @@ Checks performed:
   E3  Missing required fields for entry type
   E4  DOI field contains URL prefix (should be bare DOI)   [auto-fix]
   E5  Same field name appears twice within one entry
+  E6  Non-ASCII character anywhere in the file
+  E7  Key in authors.csv or keymap-v1-v2.csv that is not in the bib
   W1  Key year differs from year field by more than 2 years
   W2  Same journal abbreviation maps to different fjournal values
   W3  Same fjournal maps to different journal abbreviations
@@ -28,21 +30,29 @@ Checks performed:
   W6  arXiv journal entry with non-arXiv DOI format
   W7  Accent command not wrapped in braces                 [auto-fix]
   W8  Citation key not in <Surname><Year><Keyword> format  [auto-fix]
+  W9  Nearly identical journal, publisher, or series names
+  W10 Possible typo in a title
+  W11 Name in authors.csv that its entry does not have
   I1  Key year differs from year field by 1–2 years (preprint dating)
-  I2  Legacy Springer BF-format DOI (often unresolvable)
   I3  @article has no DOI field
   I4  Field present but value is empty
   I5  Author or editor whose given names are all initials
+  I6  Article without volume or pages, or chapter or paper without pages
+
+E6 reads the raw file. E7 and W11 read the CSV files next to the bib, if any.
+I2 (legacy Springer DOIs) was dropped: they are registered.
 """
 
 from __future__ import annotations
 
 import csv
+import difflib
 import re
 import sys
 import argparse
 import unicodedata
 from collections import Counter, defaultdict
+from pathlib import Path
 
 
 # ── Parser ─────────────────────────────────────────────────────────────────────
@@ -433,22 +443,6 @@ def check_unbraced_accents(entries: list[dict]) -> list[dict]:
     return issues
 
 
-_LEGACY_DOI = re.compile(r"^10\.\d+/bf[0-9]", re.IGNORECASE)
-
-
-def check_legacy_dois(entries: list[dict]) -> list[dict]:
-    """I2: Legacy Springer BF-prefix DOI (often unresolvable)."""
-    issues: list[dict] = []
-    for e in entries:
-        doi = e["fields"].get("doi", "")
-        if _LEGACY_DOI.match(doi):
-            issues.append(
-                _issue("I2", e, f"Legacy BF-format DOI '{doi}' (may not resolve)",
-                       line=e["field_lines"].get("doi", e["line"]))
-            )
-    return issues
-
-
 def check_missing_dois(entries: list[dict]) -> list[dict]:
     """I3: @article entry has no DOI field."""
     issues: list[dict] = []
@@ -520,6 +514,141 @@ def check_key_format(entries: list[dict]) -> list[dict]:
                  "key", entries[i]["key"], k, line=entries[i]["line"])
         for i, k in keys.items()
     ]
+
+
+_NAME_FIELDS = ("journal", "fjournal", "publisher", "series")
+
+
+def _same_name(a: str, b: str) -> bool:
+    """Whether two different strings are probably the same name.
+
+    Names that differ only in a series letter, a number, or a numeral are not.
+
+    >>> _same_name("PLOS One", "PLOS ONE"), _same_name("Prentice-Hall", "Prentice Hall")
+    (True, True)
+    >>> _same_name("SIAM Journal of Computing", "SIAM Journal on Computing")
+    True
+    >>> _same_name("Annals, Series A", "Annals, Series B"), _same_name("Phys. Rev.", "Phys. Rev. E")
+    (False, False)
+    """
+    x, y = (re.findall(r"[a-z0-9]+", _ascii(n).lower()) for n in (a, b))
+    if x == y:
+        return True
+    x, y = (" ".join(w for w in n if not re.fullmatch(r"[a-z]|[ivx]+|.*\d.*", w))
+            for n in (x, y))
+    return x != y and bool(difflib.get_close_matches(x, [y], 1, 0.92))
+
+
+def check_similar_names(entries: list[dict]) -> list[dict]:
+    """W9: Nearly identical journal, publisher, or series names."""
+    issues: list[dict] = []
+    for fname in _NAME_FIELDS:
+        users: dict[str, list[dict]] = defaultdict(list)
+        for e in entries:
+            name = e["fields"].get(fname, "").strip()
+            if name and not _ARXIV_JOURNAL.match(name):
+                users[name].append(e)
+        # Most used first, so that the rarer name of each pair is reported
+        names = sorted(users, key=lambda n: (-len(users[n]), n))
+        for i, rare in enumerate(names):
+            for name in names[:i]:
+                if _same_name(rare, name):
+                    e = users[rare][0]
+                    issues.append(
+                        _issue("W9", e, f"{fname} '{rare}' ({len(users[rare])}) ~ "
+                               f"'{name}' ({len(users[name])})",
+                               line=e["field_lines"][fname])
+                    )
+    return issues
+
+
+# Correct title words that resemble a common one
+_TITLE_OK = frozenset("""
+angeles constructing convolution modelos mouvement visualisation
+""".split())
+
+
+def check_title_typos(entries: list[dict]) -> list[dict]:
+    r"""W10: Title word used in one entry only that resembles a common one.
+
+    >>> T = ["Wrapped models"] * 5 + ["Wrappped data", "Unwrapped data", "Wrapped model"]
+    >>> [i["msg"] for i in check_title_typos(
+    ...     [{"key": "", "line": 0, "field_lines": {}, "fields": {"title": t}} for t in T])]
+    ["'wrappped' (wrapped?)"]
+    """
+    users: dict[str, list[dict]] = defaultdict(list)
+    for e in entries:
+        title = " ".join(e["fields"].get(f, "")
+                         for f in ("title", "subtitle", "booktitle", "booksubtitle"))
+        for w in set(re.findall(r"[a-z]{5,}", _ascii(title).lower())):
+            users[w].append(e)
+    common = [w for w, es in users.items() if len(es) >= 5]
+    issues: list[dict] = []
+    for w, es in users.items():
+        if len(es) > 1 or w in _TITLE_OK:
+            continue
+        for c in difflib.get_close_matches(w, common, 1, 0.91):
+            # Inflected and compound words
+            if not (w.startswith(c) or w.endswith(c) or c.startswith(w)):
+                issues.append(_issue("W10", es[0], f"'{w}' ({c}?)",
+                                     line=es[0]["field_lines"].get("title", es[0]["line"])))
+    return issues
+
+
+def check_missing_locators(entries: list[dict]) -> list[dict]:
+    """I6: Article without volume or pages, or chapter or paper without pages."""
+    needed = {"article": ("volume", "pages"), "incollection": ("pages",),
+              "inproceedings": ("pages",)}
+    issues: list[dict] = []
+    for e in entries:
+        if e["key"] in _KEEP_KEYS or _ARXIV_JOURNAL.match(e["fields"].get("journal", "")):
+            continue
+        missing = [f for f in needed.get(e["type"], ())
+                   if not e["fields"].get(f, "").strip()]
+        if missing:
+            issues.append(_issue("I6", e, f"No {' or '.join(missing)}"))
+    return issues
+
+
+# ── Checks beyond the entries ──────────────────────────────────────────────────
+
+def check_ascii(filepath: str) -> list[dict]:
+    """E6: Non-ASCII character anywhere in the file, @comment included."""
+    with open(filepath, encoding="utf-8") as fh:
+        return [{"code": "E6", "key": " ".join(sorted(set(bad))), "line": n,
+                 "msg": "use the LaTeX encoding"}
+                for n, line in enumerate(fh, 1)
+                if (bad := re.findall(r"[^\x00-\x7f]", line))]
+
+
+def check_side_files(entries: list[dict], folder: Path) -> list[dict]:
+    """E7/W11: authors.csv and keymap-v1-v2.csv do not match the bib."""
+    names = {e["key"]: {n.strip() for f in ("author", "editor")
+                        for n in re.split(r"\s+and\s+", e["fields"].get(f, ""))}
+             for e in entries}
+    issues: list[dict] = []
+
+    def add(code: str, key: str, line: int, msg: str) -> None:
+        issues.append({"code": code, "key": key, "line": line, "msg": msg})
+
+    path = folder / "keymap-v1-v2.csv"
+    if path.exists():
+        with open(path, encoding="utf-8", newline="") as fh:
+            for row in (rows := csv.reader(fh)):
+                if row[1] not in names:
+                    add("E7", row[1], rows.line_num, f"not in the bib ({path.name})")
+
+    path = folder / "authors.csv"
+    if path.exists():
+        with open(path, encoding="utf-8", newline="") as fh:
+            for row in (rows := csv.DictReader(fh)):
+                for key in row["bib_keys"].split(";"):
+                    if key not in names:
+                        add("E7", key, rows.line_num, f"not in the bib ({path.name})")
+                    elif row["applied_name"] not in names[key]:
+                        add("W11", key, rows.line_num,
+                            f"no '{row['applied_name']}' in the entry ({path.name})")
+    return issues
 
 
 # ── Keys ───────────────────────────────────────────────────────────────────────
@@ -670,6 +799,8 @@ _DESCRIPTIONS: dict[str, str] = {
     "E3": "Missing required fields",
     "E4": "DOI field contains URL prefix  [auto-fix]",
     "E5": "Duplicate field within entry",
+    "E6": "Non-ASCII character",
+    "E7": "Key of a CSV file missing from the bib",
     "W1": "Key year mismatch > 2 years",
     "W2": "Same journal abbreviation → different fjournal",
     "W3": "Same fjournal → different journal abbreviation",
@@ -678,11 +809,14 @@ _DESCRIPTIONS: dict[str, str] = {
     "W6": "arXiv entry with non-arXiv DOI format",
     "W7": "Accent command not wrapped in braces  [auto-fix]",
     "W8": "Key not in <Surname><Year><Keyword> format  [auto-fix]",
+    "W9": "Nearly identical journal, publisher, or series names",
+    "W10": "Possible typo in a title",
+    "W11": "Name in authors.csv missing from its entry",
     "I1": "Key year mismatch 1–2 years (preprint dating — usually expected)",
-    "I2": "Legacy BF-format DOI (may be unresolvable)",
     "I3": "Article missing DOI",
     "I4": "Empty field value",
     "I5": "Given names are only initials",
+    "I6": "Missing volume or pages",
 }
 
 
@@ -705,7 +839,7 @@ def print_report(
     print("=" * W)
 
     for sev, label in (("E", "ERRORS"), ("W", "WARNINGS"), ("I", "INFO")):
-        codes = sorted(c for c in by_code if c.startswith(sev))
+        codes = sorted((c for c in by_code if c.startswith(sev)), key=lambda c: int(c[1:]))
         if not codes:
             continue
         count = sum(len(by_code[c]) for c in codes)
@@ -774,11 +908,13 @@ _ALL_CHECKS = [
     check_page_format,
     check_arxiv_consistency,
     check_unbraced_accents,
-    check_legacy_dois,
     check_missing_dois,
     check_empty_fields,
     check_initials,
     check_key_format,
+    check_similar_names,
+    check_title_typos,
+    check_missing_locators,
 ]
 
 
@@ -803,6 +939,8 @@ def main() -> int:
     all_issues: list[dict] = []
     for check in _ALL_CHECKS:
         all_issues.extend(check(entries))
+    all_issues.extend(check_ascii(args.bib))
+    all_issues.extend(check_side_files(entries, Path(args.bib).parent))
 
     print_report(all_issues, len(entries), args.bib, summary_only=args.summary)
 
