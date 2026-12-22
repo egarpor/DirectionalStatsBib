@@ -34,7 +34,7 @@ EOF
 
 ## Contributions
 
-You are most welcome to contribute the details of any paper related to Directional Statistics (or relevant to the field) and report typos. Please contribute new entries following the template style and with full publishing information. The simplest way to do so is to search previous entries (`@article`, `@book`, `@collection`, `@incollection`, `@inproceedings`, `@manual`, etc.) and imitate as close as possible. To contribute entries, either open a pull request or reach out by email.
+You are most welcome to contribute the details of any paper related to Directional Statistics (or relevant to the field) and report typos. Please contribute new entries following the template style and with full publishing information, including the full given names of the authors. The simplest way to do so is to search previous entries (`@article`, `@book`, `@collection`, `@incollection`, `@inproceedings`, `@manual`, etc.) and imitate as close as possible. To contribute entries, either open a pull request or reach out by email.
 
 ## Citation
 
@@ -43,7 +43,7 @@ If you found `DirectionalStats.bib` useful, you may consider citing the *Test* p
 ```
 @article{Pewsey2021Directional,
 	title        = {Recent advances in directional statistics},
-	author       = {Pewsey, A. and Garc{\'i}a-Portugu{\'e}s, E.},
+	author       = {Pewsey, Arthur and Garc{\'i}a-Portugu{\'e}s, Eduardo},
 	year         = {2021},
 	journal      = {Test},
 	fjournal     = {Test},

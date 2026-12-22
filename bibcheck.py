@@ -32,6 +32,7 @@ Checks performed:
   I2  Legacy Springer BF-format DOI (often unresolvable)
   I3  @article has no DOI field
   I4  Field present but value is empty
+  I5  Author or editor whose given names are all initials
 """
 
 from __future__ import annotations
@@ -482,6 +483,34 @@ def check_empty_fields(entries: list[dict]) -> list[dict]:
     return issues
 
 
+def _only_initials(name: str) -> bool:
+    r"""Whether "Surname, Given" has no given name spelled out.
+
+    >>> [_only_initials(n) for n in ("Mardia, K. V.", "Leng, K.-D.", "S{\\'a}, {\\'A}.")]
+    [True, True, True]
+    >>> [_only_initials(n) for n in ("Cook, R. Dennis", "Li, Xi", "Kanika", "others")]
+    [False, False, False, False]
+    """
+    given = _ascii(name.partition(",")[2])
+    words = re.findall(r"[A-Za-z]+", given)
+    return bool(words) and all(len(w) == 1 for w in words)
+
+
+def check_initials(entries: list[dict]) -> list[dict]:
+    """I5: Author or editor whose given names are all initials."""
+    issues: list[dict] = []
+    for e in entries:
+        for fname in ("author", "editor"):
+            names = re.split(r"\s+and\s+", e["fields"].get(fname, ""))
+            short = [n.strip() for n in names if _only_initials(n)]
+            if short and e["key"] not in _KEEP_KEYS:
+                issues.append(
+                    _issue("I5", e, f"Only initials in {fname}: " + "; ".join(short),
+                           line=e["field_lines"].get(fname, e["line"]))
+                )
+    return issues
+
+
 def check_key_format(entries: list[dict]) -> list[dict]:
     """W8: Citation key not in <Surname><Year><Keyword> format."""
     keys, fallback = suggest_keys(entries)
@@ -653,6 +682,7 @@ _DESCRIPTIONS: dict[str, str] = {
     "I2": "Legacy BF-format DOI (may be unresolvable)",
     "I3": "Article missing DOI",
     "I4": "Empty field value",
+    "I5": "Given names are only initials",
 }
 
 
@@ -747,6 +777,7 @@ _ALL_CHECKS = [
     check_legacy_dois,
     check_missing_dois,
     check_empty_fields,
+    check_initials,
     check_key_format,
 ]
 

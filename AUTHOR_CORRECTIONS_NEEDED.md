@@ -2,6 +2,8 @@
 
 Status 2026-10-04: the corroborated fixes (75 edits in 65 lines of `DirectionalStats.bib`) are applied, each re-verified on the publication's own page, PDF, or title page (`verify_out.csv` in the session scratchpad; 71 of 71 verified), without changing keys or expanding initials; `authors.csv` was re-pointed to the corrected name strings. The items marked as not applied still need a byline check or a decision.
 
+Status 2026-12-22: the full given names are applied to the bib (issue #27), each expanded only as far as the entry signs it. The names below therefore show the form before the expansion.
+
 These problems in `DirectionalStats.bib` were found while building `authors.csv` for issue #27 (October 2026). The evidence for each one is in the `notes` and `sources` columns of `authors.csv`. Keys are v1 keys; map them through `keymap-v1-v2.csv`.
 
 ## Fixed
@@ -49,12 +51,12 @@ These keys are misspelled. `keymap-v1-v2.csv` already renames them correctly.
 | Gadsen1983 | `Gadsen, R. J.` | `Gadsden, R. J.` | publisher misprint copied into the bib |
 | Kent2017b | `Hussein, I.` | `Hussein, I. I.` | same author as in the other Kent2017 entries |
 | Arnold2018a | `Jupp, P.` | `Jupp, P. E.` | |
-| Kelker1987 | `Kelker, D. G.` | `Kelker, D. H.` | Douglas H. Kelker |
-| Klemela1997 | `Klemel{\"a}, J. S` | `Klemel{\"a}, J.` | no middle name S. in any source; the period is also missing |
+| Kelker1987 | `Kelker, D. G.` | `Kelker, Douglas` | APPLIED 2026-12-22: the paper prints only D.; the person is Douglas H. Kelker |
+| Klemela1997 | `Klemel{\"a}, J. S` | `Klemel{\"a}, J.` | APPLIED 2026-12-22 as `Klemel{\"a}, Jussi`: no middle name S. in any source |
 | Morris1974 | `Morris, J.` | `Morris, J. E.` | Biometrika byline, JSTOR, MathSciNet |
 | Ngoc2018 | `Ngoc, T. M. P.` | `Pham Ngoc, T. M.` | compound surname Pham Ngoc |
-| Comte2003 | `Taupin, M. L.` | `Taupin, M.-L.` | hyphenated given name Marie-Luce |
-| Xu2002 | `Xu, P. L.` | `Xu, P.` | Peiliang Xu; "L." is the second syllable |
+| Comte2003 | `Taupin, M. L.` | `Taupin, M.-L.` | APPLIED 2026-12-22 as `Taupin, Marie-Luce` |
+| Xu2002 | `Xu, P. L.` | `Xu, P.` | APPLIED 2026-12-22 as `Xu, Peiliang`; "L." is the second syllable |
 | MorenoChavez2018 | `Rodriguez-Sedano, L. A.` | `Rodr{\'i}guez-Sedano, L. A.` | accent printed in the publication |
 | Martin1999 | `Santabarbara, J. M.` | `Moreno Santab{\`a}rbara, J.` | Josep Moreno Santab{\`a}rbara: the byline's "M." is his first surname, Moreno, and Santab{\`a}rbara takes an accent (UPC research portal) |
 | Martin1999 | `Martin, M.` | `Mart{\'i}n, M.` | accent in the byline (Manel Mart{\'i}n, UPC) |
@@ -62,8 +64,30 @@ These keys are misspelled. `keymap-v1-v2.csv` already renames them correctly.
 | Wang2015, Jona-Lasinio2012, Jona-Lasinio2018 | `Jona-Lasinio, G.` | (same) | |
 | JonaLasinio2019 | `{Jona Lasinio}, G.` | (same) | |
 | McGraw2006 | `Yezierski, B.` | `Yezierski, R.` (judgement call) | the IEEE record prints B., but the person is Robert P. Yezierski (companion MICCAI 2006 paper) |
-| Pizer2020, Zhang2013 | `Fletcher, T.` | `Fletcher, P. T.` (judgement call) | both publications print "Tom Fletcher"; other keys have `Fletcher, P. T.` |
+| Pizer2020, Zhang2013 | `Fletcher, T.` | `Fletcher, P. T.` (judgement call) | APPLIED 2026-12-22: `Fletcher, Tom` in Pizer2020 and `Fletcher, P. Thomas` in Zhang2013, whose PDF prints "P. Thomas Fletcher" |
 | Zernkie1928 | `Radakovic, T.` | `Radakovi{\'c}, T.` (judgement call) | Wikipedia uses the accent; Springer prints Radakovic |
+
+## Found while checking the full names (2026-12-22, NOT applied)
+
+Keys are v2.0 keys. "Opened" means that the source was opened again after the agent reported it; the others are as reported by the agents.
+
+| key | current | proposed | evidence |
+|---|---|---|---|
+| Farrell1966Least | `Brook, J. E.` | `Brock, John E.` | opened: the reprint in "Problems in Applied Mathematics: Selections from SIAM Review" prints "J. E. Brock", and the resume of John Edison Brock (Naval Postgraduate School) lists this solution; Crossref has "Brook" |
+| Waterman1963Spatial | `Frisch, Karl von` | `von Frisch, Karl` | opened: Crossref prints "Karl v. Frisch"; "von" is a particle, not a given name |
+| Ngoc2018Noisy | `Ngoc, Thanh Mai Pham` | `Pham Ngoc, Thanh Mai` | compound surname Pham Ngoc (also listed above) |
+| Fisher1989TwoDimensional | `Powell, Christopher McA.` | `Powell, C. McA.` as the signed form | the paper prints "C.McA. Powell"; the bib had `Powell, C. M.` |
+| Vincenz1960Probability | `Bruckshaw, John McGarva` | `Bruckshaw, J. McG.` as the signed form | the paper prints "J. McG. Bruckshaw"; the bib had `Bruckshaw, J. M.` |
+| Hodges1955Bivariate | `Hodges, Joseph L.` | `Hodges, Jr., Joseph L.` | the paper prints "J. L. Hodges, Jr." |
+| Kurz2014Recursive | `Julier, Simon J.` | `Julier, Simon` | the paper prints "Simon Julier" |
+| Bijral2007Mixture | `Grudic, Gregory Z.` | `Grudic, Greg` | the paper prints "Greg Grudic" |
+| Dhillon2003Modeling | `Dhillon, Inderjit` | `Dhillon, Inderjit S.` | the report prints "Inderjit S. Dhillon" |
+| Banerjee2009Text | `Dhillon, Inderjit S.` | `Dhillon, Inderjit` | the table of contents prints "Inderjit Dhillon" |
+| Oliveira2013NonparametricDensity | `Oliveira, Mar{\'i}a` | `Oliveira P{\'e}rez, Mar{\'i}a` | thesis record |
+| Shimizu2013Directional | `Wang, Min-Zhen` | `Wang, Minzhen` | opened: the English byline of the PDF prints "Minzhen Wang" |
+| Collett1981Discriminating | title: "wrappped" | "wrapped" | typo |
+| Kent2017AnglesOnly | title: "discrimination analysis" | "discriminant analysis" | university repository record |
+| Chikuse1995Large | title: "of the test for uniformity" | "of tests for uniformity" | local PDF |
 
 ## Bib vs. Crossref author discrepancies, validated against the bylines (APPLIED 2026-10-04, except as noted)
 

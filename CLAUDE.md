@@ -54,6 +54,7 @@ to apply without human review: W8 renames only keys not yet in
 | I2 | Info | Legacy BF-format DOI | Verify by visiting `https://doi.org/<doi>`; remove if 404 |
 | I3 | Info | Article missing DOI | Look up the DOI and add it |
 | I4 | Info | Non-placeholder field is empty | Investigate and fill in or remove |
+| I5 | Info | Given names are only initials | Look up the full names; leave them if unknown |
 
 ---
 
@@ -89,6 +90,24 @@ the final one (W8). Keys are frozen once they conform: do not rename them after
 correcting the author, title, or year. Hence a preprint key keeps its year
 after publication (W1/I1 then flag it, which is expected). `keymap-v1-v2.csv`
 maps the v1 keys (`SurnameYYYY[a-f]`) to v2.0.
+
+### Author and editor names
+
+`Surname, Given`, with the given names spelled out (since v2.0), as far as the
+paper signs them. Expand the initials that the paper prints, and add or drop
+none:
+
+- Signed `K. V. Mardia` → `Mardia, Kanti V.`; middle names can stay as
+  initials.
+- Signed `P. Ainsleigh` → `Ainsleigh, Phillip`, even if other papers print
+  `Phillip L.`.
+- The surname, its accents, and the author order also follow each paper's own
+  byline. Do not unify a person's name across entries.
+- Unknown given names stay as initials (I5). Never guess them from the surname
+  and the topic: many authors share surname and initials.
+
+`authors.csv` keeps the evidence: the signed name, the full name, the name
+used in the bib, the sources, and the keys.
 
 ### Journal fields
 
@@ -129,4 +148,5 @@ Do **not** use Unicode directly: the file is pure ASCII, even in `@comment`.
 | `bibclean.sh` | Applies the bibcheck.py auto-fixes, then sorts and formats with bibtex-tidy |
 | `processing.R` | R utilities: journal consistency, missing DOIs |
 | `other-bibs/` | Derived subset files (do not edit directly) |
+| `authors.csv` | Full author names and their sources |
 | `keymap-v1-v2.csv` | Maps the v1 keys to the v2.0 keys (old,new; no header) |

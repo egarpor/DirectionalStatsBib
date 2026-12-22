@@ -699,7 +699,7 @@ Bahlmann, C. (2006).
   {\path{doi:10.1016/j.patcog.2005.05.012}}.
 
 \bibitem[Bai et~al., 1988]{Bai1988Kernel}
-Bai, Z.~D., Rao, C.~R., and Zhao, L.~C. (1988).
+Bai, Z.-D., Rao, C.~R., and Zhao, L.~C. (1988).
 \newblock Kernel estimators of density function of directional data.
 \newblock {\em Journal of Multivariate Analysis}, 27(1):24--39.
 \newblock \href {http://dx.doi.org/10.1016/0047-259X(88)90113-3}
@@ -832,7 +832,7 @@ Barbosa, S.~M., Zafrir, H., Malik, U., and Piatibratova, O. (2010).
   {\path{doi:10.1111/j.1365-246x.2010.04660.x}}.
 
 \bibitem[Baricz, 2014]{Baricz2014Parameter}
-Baricz, A. (2014).
+Baricz, {\'A}. (2014).
 \newblock Remarks on a parameter estimation for von {M}ises-{F}isher
   distributions.
 \newblock {\em Computational Statistics}, 29(3-4):891--894.
@@ -849,7 +849,7 @@ Baringhaus, L. (1991).
 \bibitem[Barker et~al., 2012]{Barker2012Weather}
 Barker, D., Huang, X.-Y., Liu, Z., Aulign{\'e}, T., Zhang, X., Rugg, S.,
   Ajjaji, R., Bourgeois, A., Bray, J., Chen, Y., Demirtas, M., Guo, Y.-R.,
-  Henderson, T., Huang, W., Lin, H.~C., Michalakes, J., Rizvi, S., and Zhang,
+  Henderson, T., Huang, W., Lin, H.-C., Michalakes, J., Rizvi, S., and Zhang,
   X. (2012).
 \newblock The weather research and forecasting model's community
   variational/ensemble data assimilation system: {WRFDA}.
@@ -2125,7 +2125,7 @@ Chikuse, Y. (1993b).
 Chikuse, Y. (1994).
 \newblock Invariant measures on {S}tiefel manifolds with applications to
   multivariate analysis.
-\newblock In Anderson, T.~W., Fang, K.~T., and Olkin, I. (Eds.), {\em
+\newblock In Anderson, T.~W., Fang, K.-T., and Olkin, I. (Eds.), {\em
   Multivariate Analysis and its Applications}, volume~24 of {\em Lecture
   Notes-Monograph}, pp. 177--193. Institute of Mathematical Statistics,
   Hayward.
@@ -2201,14 +2201,14 @@ Cholaquidis, A., Fraiman, R., and Moreno, L. (2022).
   {\path{doi:10.1016/j.jmva.2021.104925}}.
 
 \bibitem[Chou, 1986]{Chou1986Small}
-Chou, R.~J. (1986).
+Chou, R.-J. (1986).
 \newblock Small sample theory of the {L}angevin distribution.
 \newblock {\em Australian Journal of Statistics}, 28(3):335--344.
 \newblock \href {http://dx.doi.org/10.1111/j.1467-842x.1986.tb00706.x}
   {\path{doi:10.1111/j.1467-842x.1986.tb00706.x}}.
 
 \bibitem[Chou, 1990]{Chou1990Unbiasedness}
-Chou, R.~J. (1990).
+Chou, R.-J. (1990).
 \newblock Unbiasedness of some tests in the {L}angevin distribution.
 \newblock {\em Sankhy{\=a}, Series B}, 52(3):256--260.
 
@@ -2324,7 +2324,7 @@ Collett, D. and Lewis, T. (1981).
   {\path{doi:10.1111/j.1467-842x.1981.tb00763.x}}.
 
 \bibitem[Comte and Taupin, 2003]{Comte2003Adaptive}
-Comte, F. and Taupin, M.~L. (2003).
+Comte, F. and Taupin, M.-L. (2003).
 \newblock Adaptive density deconvolution for circular data.
 \newblock Technical Report MAP5 2003-10, Universit{\'e} Paris Descartes.
 
@@ -3122,7 +3122,7 @@ Duerinckx, M. and Ley, C. (2012).
   {\path{doi:10.1007/s13171-012-0004-x}}.
 
 \bibitem[Dufour and Roy, 1976]{Dufour1976Spectral}
-Dufour, J.~M. and Roy, R. (1976).
+Dufour, J.-M. and Roy, R. (1976).
 \newblock On spectral estimation for a homogeneous random process on the
   circle.
 \newblock {\em Stochastic Processes and their Applications}, 4(2):107--120.
@@ -3469,8 +3469,8 @@ Fej{\'e}r, L. (1916).
   {\path{doi:10.1515/crll.1916.146.53}}.
 
 \bibitem[Felic{\'i}simo et~al., 2014]{Felicisimo2014VecStatGraphs3D}
-Felic{\'i}simo, A., Ruiz~Cuetos, J.~C., Polo~Garc{\'i}a, M.~E., Cuartero, A.,
-  and Garc{\'i}a~Rodr{\'i}guez, P. (2014).
+Felic{\'i}simo, {\'A}., Ruiz~Cuetos, J.~C., Polo~Garc{\'i}a, M.~E., Cuartero,
+  A., and Garc{\'i}a~Rodr{\'i}guez, P. (2014).
 \newblock {\em {VecStatGraphs3D}: Vector Analysis Using Graphical and
   Analytical Methods in 3{D}}.
 \newblock {R} package version 1.6.
@@ -5190,7 +5190,7 @@ Herglotz, G. (1911).
   Mathematisch-Physikalische Klasse}, 63:501--511.
 
 \bibitem[Hermans and Rasson, 1985]{Hermans1985Sobolev}
-Hermans, M. and Rasson, J.~P. (1985).
+Hermans, M. and Rasson, J.-P. (1985).
 \newblock A new {S}obolev test for uniformity on the circle.
 \newblock {\em Biometrika}, 72(3):698--702.
 \newblock \href {http://dx.doi.org/10.1093/biomet/72.3.698}
@@ -6509,7 +6509,7 @@ Keilson, J., Petrondas, D., Sumita, U., and Wellner, J. (1983).
   {\path{doi:10.1080/00949658308810656}}.
 
 \bibitem[Kelker and Langenberg, 1987]{Kelker1987Mathematical}
-Kelker, D.~G. and Langenberg, C.~W. (1987).
+Kelker, D. and Langenberg, C.~W. (1987).
 \newblock A mathematical model for orientation data from macroscopic elliptical
   conical folds.
 \newblock {\em Mathematical Geology}, 19(8):729--743.
@@ -6879,7 +6879,7 @@ Kim, P.~T. and Koo, J.-Y. (2002).
   {\path{doi:10.1006/jmva.2000.1968}}.
 
 \bibitem[Kim et~al., 2004]{Kim2004Sharp}
-Kim, P.~T., Koo, J.~Y., and Park, H.~J. (2004).
+Kim, P.~T., Koo, J.-Y., and Park, H.~J. (2004).
 \newblock Sharp minimaxity and spherical deconvolution for super-smooth error
   distributions.
 \newblock {\em Journal of Multivariate Analysis}, 90(2):384--392.
@@ -6910,6 +6910,12 @@ Kimber, A.~C. (1985).
 \newblock \href {http://dx.doi.org/10.2307/2347369}
   {\path{doi:10.2307/2347369}}.
 
+\bibitem[Klemel{\"a}, 1997]{Klemela1997Estimation}
+Klemel{\"a}, J. (1997).
+\newblock {\em Estimation of Densities and Functionals of Densities with
+  Spherical Data}.
+\newblock PhD thesis, Helsingin Yliopisto.
+
 \bibitem[Klemel{\"a}, 1999]{Klemela1999Asymptotic}
 Klemel{\"a}, J. (1999).
 \newblock Asymptotic minimax risk for the white noise model on the sphere.
@@ -6931,12 +6937,6 @@ Klemel{\"a}, J. (2003).
 \newblock {\em Journal of Statistical Planning and Inference}, 113(1):113--136.
 \newblock \href {http://dx.doi.org/10.1016/S0378-3758(01)00303-2}
   {\path{doi:10.1016/S0378-3758(01)00303-2}}.
-
-\bibitem[Klemel{\"a}, 1997]{Klemela1997Estimation}
-Klemel{\"a}, J.~S. (1997).
-\newblock {\em Estimation of Densities and Functionals of Densities with
-  Spherical Data}.
-\newblock PhD thesis, Helsingin Yliopisto.
 
 \bibitem[Klotz, 1959]{Klotz1959Null}
 Klotz, J. (1959).
@@ -7051,7 +7051,7 @@ Kranstauber, B., Smolla, M., and Scharf, A.~K. (2026).
   {\path{doi:10.32614/CRAN.package.move}}.
 
 \bibitem[Kreiss, 1987]{Kreiss1987Adaptive}
-Kreiss, J.~P. (1987).
+Kreiss, J.-P. (1987).
 \newblock On adaptive estimation in stationary {ARMA} processes.
 \newblock {\em The Annals of Statistics}, 15(1):112--133.
 \newblock \href {http://dx.doi.org/10.1214/aos/1176350256}
@@ -9100,7 +9100,7 @@ Mettes, P., van~der Pol, E., and Snoek, C. (2019).
   Processing Systems 32 ({NIPS} 2019)}, pp. 1487--1497. Curran Associates.
 
 \bibitem[Miao and Zhao, 1988]{Miao1988Detection}
-Miao, B.~Q. and Zhao, L.~C. (1988).
+Miao, B.-Q. and Zhao, L.~C. (1988).
 \newblock Detection of change points using rank methods.
 \newblock {\em Communications in Statistics -- Theory and Methods},
   17(9):3207--3217.
@@ -9279,7 +9279,7 @@ Morellato, L. P.~C., Alberti, L.~F., and Hudson, I.~L. (2010).
 
 \bibitem[Moreno~Ch{\'a}vez et~al., 2018]{MorenoChavez2018FabricS}
 Moreno~Ch{\'a}vez, G., Castillo~Rivera, F., Sarocchi, D., Borselli, L., and
-  Rodr{\'i}guez-Sedano, L.~A. (2018).
+  Rodr{\'i}guez-Sedano, L.~{\'A}. (2018).
 \newblock {FabricS}: a user-friendly, complete and robust software for particle
   shape-fabric analysis.
 \newblock {\em Computers \& Geosciences}, 115:20--30.
@@ -9937,7 +9937,8 @@ Pennec, X. (2018).
   {\path{doi:10.1214/17-aos1636}}.
 
 \bibitem[P{\'e}rez et~al., 2012]{Perez2012CO2}
-P{\'e}rez, I.~A., S{\'a}nchez, M.~L., Garc{\'i}a, M.~A., and Pardo, N. (2012).
+P{\'e}rez, I.~A., S{\'a}nchez, M.~L., Garc{\'i}a, M.~{\'A}., and Pardo, N.
+  (2012).
 \newblock Analysis of {$\mbox{CO}_2$} daily cycle in the low atmosphere at a
   rural site.
 \newblock {\em Science of the Total Environment}, 431:286--292.
@@ -11704,7 +11705,7 @@ Sibuya, M. (1962).
   {\path{doi:10.1007/bf02868626}}.
 
 \bibitem[Siew, 2007]{Siew2007Directional}
-Siew, H.~Y. (2007).
+Siew, H.-Y. (2007).
 \newblock {\em Directional Models with Applications to Environmental Data}.
 \newblock PhD thesis, Graduate University for Advanced Studies.
 
@@ -12330,13 +12331,13 @@ Tasdan, F. and Cetin, M. (2014).
   {\path{doi:10.1080/02664763.2013.862224}}.
 
 \bibitem[Tasdan and Yeniay, 2014]{Tasdan2014Power}
-Tasdan, F. and Yeniay, O. (2014).
+Tasdan, F. and Yeniay, {\"O}. (2014).
 \newblock Power study of circular {ANOVA} test against nonparametric
   alternatives.
 \newblock {\em Hacettepe Journal of Mathematics and Statistics}, 43(1):97--115.
 
 \bibitem[Tasdan and Yeniay, 2018]{Tasdan2018Comparative}
-Tasdan, F. and Yeniay, O. (2018).
+Tasdan, F. and Yeniay, {\"O}. (2018).
 \newblock A comparative simulation of multiple testing procedures in circular
   data problems.
 \newblock {\em Journal of Applied Statistics}, 45(2):255--269.
@@ -12878,7 +12879,7 @@ Watamori, Y. and Kakimizu, O. (1996).
 \bibitem[Waterman, 1963]{Waterman1963Spatial}
 Waterman, T.~H. (1963).
 \newblock The analysis of spatial orientation.
-\newblock In Autrum, H., B{\"u}nning, E., Frisch, K.~V., Hadorn, E., K{\"u}hn,
+\newblock In Autrum, H., B{\"u}nning, E., Frisch, K.~v., Hadorn, E., K{\"u}hn,
   A., Mayr, E., Pirson, A., Straub, J., Stubbe, H., and Weidel, W. (Eds.), {\em
   Orientierung der {T}iere / Animal Orientation}, volume~26 of {\em Ergebnisse
   der Biologie / Advances in Biology}, pp. 98--117. Springer, Berlin.
@@ -13379,7 +13380,7 @@ Xu, H., Nichols, K., and Schoenberg, F.~P. (2011).
   {\path{doi:10.1093/forestscience/57.4.343}}.
 
 \bibitem[Xu, 2002]{Xu2002Isotropic}
-Xu, P.~L. (2002).
+Xu, P. (2002).
 \newblock Isotropic probabilistic models for directions, planes and referential
   systems.
 \newblock {\em Proceedings of the Royal Society A: Mathematical, Physical and
@@ -13476,7 +13477,7 @@ You, K. (2025).
   {\path{doi:10.32614/CRAN.package.RiemBase}}.
 
 \bibitem[Yu and Zhang, 2013]{Yu2013Sampling}
-Yu, J.~Y. and Zhang, W. (2013).
+Yu, J. and Zhang, W. (2013).
 \newblock A sampling approach for protein backbone fragment conformations.
 \newblock {\em International Journal of Data Mining and Bioinformatics},
   7(2):180--195.
@@ -13534,7 +13535,7 @@ Zhang, L., Li, Q., Guo, Y., Yang, Z., and Zhang, L. (2018a).
   {\path{doi:10.3390/su10124338}}.
 
 \bibitem[Zhang and Fletcher, 2013]{Zhang2013Probabilistic}
-Zhang, M. and Fletcher, T. (2013).
+Zhang, M. and Fletcher, P.~T. (2013).
 \newblock Probabilistic principal geodesic analysis.
 \newblock In Burges, C. J.~C., Bottou, L., Welling, M., Ghahramani, Z., and
   Weinberger, K.~Q. (Eds.), {\em Advances in Neural Information Processing
