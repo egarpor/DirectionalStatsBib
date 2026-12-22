@@ -126,7 +126,7 @@ Do **not** use Unicode directly: the file is pure ASCII, even in `@comment`.
 |------|---------|
 | `DirectionalStats.bib` | Main bibliography (edit this) |
 | `bibcheck.py` | Quality checker / auto-fixer |
-| `bibclean.sh` | Runs bibtex-tidy to reformat and sort |
+| `bibclean.sh` | Applies the bibcheck.py auto-fixes, then sorts and formats with bibtex-tidy |
 | `processing.R` | R utilities: journal consistency, missing DOIs |
 | `other-bibs/` | Derived subset files (do not edit directly) |
-| `DOI_CORRECTIONS_NEEDED.md` | Open DOI issues requiring manual review |
+| `keymap-v1-v2.csv` | Maps the v1 keys to the v2.0 keys (old,new; no header) |
