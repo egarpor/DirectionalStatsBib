@@ -1481,7 +1481,7 @@ Bogdan, M., Bogdan, K., and Futschik, A. (2002).
 van Bommel, L. and Johnson, C.~N. (2014).
 \newblock Where do livestock guardian dogs go? movement patterns of
   free-ranging {M}aremma sheepdogs.
-\newblock {\em PLOS One}, 9(10):e111444.
+\newblock {\em PLOS ONE}, 9(10):e111444.
 \newblock \href {http://dx.doi.org/10.1371/journal.pone.0111444}
   {\path{doi:10.1371/journal.pone.0111444}}.
 
@@ -2112,6 +2112,8 @@ Chikuse, Y. (1993a).
   distributions on the {G}rassmann manifold.
 \newblock In Matusita, K., Puri, M.~L., and Hayakawa, T. (Eds.), {\em
   Statistical Sciences and Data Analysis}, pp. 237--245, Utrecht. VSP.
+\newblock \href {http://dx.doi.org/10.1515/9783112318867-023}
+  {\path{doi:10.1515/9783112318867-023}}.
 
 \bibitem[Chikuse, 1993b]{Chikuse1993High}
 Chikuse, Y. (1993b).
@@ -2149,7 +2151,7 @@ Chikuse, Y. (2003).
 
 \bibitem[Chikuse and Watson, 1995]{Chikuse1995Large}
 Chikuse, Y. and Watson, G.~S. (1995).
-\newblock Large sample asymptotic theory of the test for uniformity on the
+\newblock Large sample asymptotic theory of tests for uniformity on the
   {G}rassmann manifold.
 \newblock {\em Journal of Multivariate Analysis}, 54(1):18--31.
 \newblock \href {http://dx.doi.org/10.1006/jmva.1995.1043}
@@ -2167,6 +2169,8 @@ Chinnathambi, V., Sankaralingam, E., Thangaraj, V., and Padma, S. (2019).
 Chirikjian, G.~S. and Kyatkin, A. (2001).
 \newblock {\em Engineering Applications of Noncommutative Harmonic Analysis}.
 \newblock CRC Press, Boca Raton.
+\newblock \href {http://dx.doi.org/10.1201/9781420041767}
+  {\path{doi:10.1201/9781420041767}}.
 
 \bibitem[Chiuso and Picci, 1998]{Chiuso1998Visual}
 Chiuso, A. and Picci, G. (1998).
@@ -2317,7 +2321,7 @@ Collett, D. (1980).
 
 \bibitem[Collett and Lewis, 1981]{Collett1981Discriminating}
 Collett, D. and Lewis, T. (1981).
-\newblock Discriminating between the von {M}ises and wrappped normal
+\newblock Discriminating between the von {M}ises and wrapped normal
   distributions.
 \newblock {\em Australian Journal of Statistics}, 23(1):73--79.
 \newblock \href {http://dx.doi.org/10.1111/j.1467-842x.1981.tb00763.x}
@@ -2375,7 +2379,7 @@ Cox, D.~R. (1975).
 
 \bibitem[Cox, 1990]{Cox1990Playfair}
 Cox, N.~J. (1990).
-\newblock A note on {P}layfair {J}ohn and the statistics of directional data.
+\newblock A note on {J}ohn {P}layfair and the statistics of directional data.
 \newblock {\em Mathematical Geology}, 22(2):211--212.
 \newblock \href {http://dx.doi.org/10.1007/BF00891824}
   {\path{doi:10.1007/BF00891824}}.
@@ -2903,8 +2907,8 @@ Diggle, P.~J., Fisher, N.~I., and Lee, A.~J. (1985).
 
 \bibitem[Dimroth, 1962]{Dimroth1962Untersuchungen}
 Dimroth, E. (1962).
-\newblock Untersuchungen zum {M}echanismus von {B}lastesis und syntexis in
-  {P}hylitten und {H}ornfelsen des s{\"u}dwestlichen {F}ichtelgebirges {I}.
+\newblock Untersuchungen zum {M}echanismus von {B}lastesis und {S}yntexis in
+  {P}hylliten und {H}ornfelsen des s{\"u}dwestlichen {F}ichtelgebirges {I}.
   {D}ie statistische {A}uswertung einfacher {G}{\"u}rteldiagramme.
 \newblock {\em Tschermaks Mineralogische und Petrographische Mitteilungen},
   8(2):248--274.
@@ -3047,7 +3051,7 @@ Dryden, I.~L. and Kent, J.~T. (Eds.) (2015).
 Dryden, I.~L. and Mardia, K.~V. (1991).
 \newblock Theoretical and distributional aspects of shape analysis.
 \newblock In {\em Probability Measures on Groups {X}}, pp. 95--116, Boston.
-  Spinger.
+  Springer.
 \newblock \href {http://dx.doi.org/10.1007/978-1-4899-2364-6_7}
   {\path{doi:10.1007/978-1-4899-2364-6_7}}.
 
@@ -3153,7 +3157,7 @@ Dvoretzky, A. and Wolfowitz, J. (1951).
 
 \bibitem[Dyck and Mattice, 1941]{Dyck1941Excessive}
 Dyck, H.~D. and Mattice, W.~A. (1941).
-\newblock A study of excessive rainfalls.
+\newblock A study of excessive rainfall.
 \newblock {\em Monthly Weather Review}, 69(10):293--302.
 \newblock \href
   {http://dx.doi.org/10.1175/1520-0493(1941)069<0293:asoer>2.0.co;2}
@@ -3421,6 +3425,8 @@ Faber, W.~R., Hussein, I.~I., Kent, J.~T., Bhattacharjee, S., and Jah, M.~K.
 \newblock In Ryan, S. (Ed.), {\em Proceedings of the Advanced {M}aui Optical
   and Space Surveillance ({AMOS}) Technologies Conference}, Maui. The Maui
   Economic Development Board.
+\newblock \href {http://dx.doi.org/10.64861/ilac8480}
+  {\path{doi:10.64861/ilac8480}}.
 
 \bibitem[Fallaize and Kypraios, 2016]{Fallaize2016Exact}
 Fallaize, C.~J. and Kypraios, T. (2016).
@@ -3706,7 +3712,7 @@ Fisher, N.~I. (1985).
 Fisher, N.~I. (1986a).
 \newblock Correction to: ``{R}obust comparison of dispersions for samples of
   directional data''.
-\newblock {\em The Australian Journal of Statistics}, 28(3):424.
+\newblock {\em Australian Journal of Statistics}, 28(3):424.
 \newblock \href {http://dx.doi.org/10.1111/j.1467-842X.1986.tb00715.x}
   {\path{doi:10.1111/j.1467-842X.1986.tb00715.x}}.
 
@@ -4068,7 +4074,7 @@ Frellsen, J., Moltke, I., Thiim, M., Mardia, K.~V., Ferkinghoff-Borg, J., and
 Frisch, D., Li, K., and Hanebeck, U.~D. (2020).
 \newblock Optimal reduction of {D}irac mixture densities on the $2$-sphere.
 \newblock In {\em Proceedings of the 1st Virtual {IFAC} World Congress
-  ({IFAC-V} 2020)}.
+  ({IFAC-V} 2020)}, volume~53 of {\em IFAC-PapersOnLine}, pp. 1282--1287.
 \newblock \href {http://dx.doi.org/10.1016/j.ifacol.2020.12.1856}
   {\path{doi:10.1016/j.ifacol.2020.12.1856}}.
 
@@ -4596,7 +4602,7 @@ Gopal, S. and Yang, Y. (2014).
 \newblock Von {M}ises-{F}isher clustering models.
 \newblock In Xing, E.~P. and Jebara, T. (Eds.), {\em Proceedings of the 31st
   International Conference Machine Learning}, volume~32 of {\em Proceedings of
-  Machine Learning Research}, pp. 154--162, Bejing. PMLR.
+  Machine Learning Research}, pp. 154--162, Beijing. PMLR.
 
 \bibitem[Gordon et~al., 1989]{Gordon1989Construction}
 Gordon, A.~D., Jupp, P.~E., and Byrne, R.~W. (1989).
@@ -5376,7 +5382,7 @@ Holmquist, B. (1985).
 \bibitem[Holmquist, 1991]{Holmquist1991Estimating}
 Holmquist, B. (1991).
 \newblock Estimating and testing the common mean direction of several von
-  {M}ises-{F}isher populations with known concentration.
+  {M}ises-{F}isher populations with known concentrations.
 \newblock {\em Statistics}, 22(3):369--378.
 \newblock \href {http://dx.doi.org/10.1080/02331889108802318}
   {\path{doi:10.1080/02331889108802318}}.
@@ -5853,7 +5859,7 @@ Jander, R. (1957).
 
 \bibitem[Jayakumar and Jacob, 2012]{Jayakumar2012Wrapped}
 Jayakumar, K. and Jacob, S. (2012).
-\newblock Wrapped skew {L}aplace sistribution on integers: a new probability
+\newblock Wrapped skew {L}aplace distribution on integers: a new probability
   model for circular data.
 \newblock {\em Open Journal of Statistics}, 2(1):106--114.
 \newblock \href {http://dx.doi.org/10.4236/ojs.2012.21011}
@@ -6293,8 +6299,8 @@ Jupp, P.~E. and Spurr, B.~D. (1989).
 
 \bibitem[Jupp et~al., 1987]{Jupp1987Estimation}
 Jupp, P.~E., Spurr, B.~D., Nichols, G.~J., and Hirst, J. P.~P. (1987).
-\newblock Statistical estimation of the apex of a sedimentary distributary
-  system.
+\newblock Statistical estimation of the apex of a sediment distribution system
+  from paleocurrent data.
 \newblock {\em Mathematical Geology}, 19(4):319--333.
 \newblock \href {http://dx.doi.org/10.1007/BF00897842}
   {\path{doi:10.1007/BF00897842}}.
@@ -6361,8 +6367,8 @@ Kanzawa, Y. (2015).
   {S}hannon/{T}sallis-entropy for spherical data and categorical multivariate
   data.
 \newblock In Torra, V. and Narukawa, Y. (Eds.), {\em Modeling Decisions for
-  Artificial Intelligence}, volume 9321 of {\em Lecture Notes in Compututer
-  Scence}, pp. 115--128, Cham. Springer.
+  Artificial Intelligence}, volume 9321 of {\em Lecture Notes in Computer
+  Science}, pp. 115--128, Cham. Springer.
 \newblock \href {http://dx.doi.org/10.1007/978-3-319-23240-9_10}
   {\path{doi:10.1007/978-3-319-23240-9_10}}.
 
@@ -6378,7 +6384,7 @@ Kanzawa, Y. (2016).
 
 \bibitem[Karcher, 2014]{Karcher2014Riemannian}
 Karcher, H. (2014).
-\newblock {R}iemannian center of mass and so called karcher mean.
+\newblock {R}iemannian center of mass and so called {K}archer mean.
 \newblock {\em arXiv:1407.2087}.
 \newblock \href {http://dx.doi.org/10.48550/arXiv.1407.2087}
   {\path{doi:10.48550/arXiv.1407.2087}}.
@@ -6534,7 +6540,8 @@ Kendall, D.~G. (1974b).
 
 \bibitem[Kendall, 1984]{Kendall1984Shape}
 Kendall, D.~G. (1984).
-\newblock Shape manifolds, {P}rocrustean metrics, and complex projective space.
+\newblock Shape manifolds, {P}rocrustean metrics, and complex projective
+  spaces.
 \newblock {\em Bulletin of the London Mathematical Society}, 16(2):81--121.
 \newblock \href {http://dx.doi.org/10.1112/blms/16.2.81}
   {\path{doi:10.1112/blms/16.2.81}}.
@@ -7097,7 +7104,7 @@ Kuhn, W. and Gr{\"u}n, F. (1942).
 
 \bibitem[Kuiper, 1960]{Kuiper1960Tests}
 Kuiper, N.~H. (1960).
-\newblock Tests concerning random points on the circle.
+\newblock Tests concerning random points on a circle.
 \newblock {\em Koninklijke Nederlandse Akademie Van Wetenschappen. Proceedings
   Series A: Mathematical Sciences}, 63:38--47.
 \newblock \href {http://dx.doi.org/10.1016/s1385-7258(60)50006-0}
@@ -7246,7 +7253,7 @@ Kurz, G. and Hanebeck, U.~D. (2015a).
 
 \bibitem[Kurz and Hanebeck, 2015b]{Kurz2015Stochastic}
 Kurz, G. and Hanebeck, U.~D. (2015b).
-\newblock Stochastic sampling of the hyperspherical von mises--fisher
+\newblock Stochastic sampling of the hyperspherical von {M}ises--{F}isher
   distribution without rejection methods.
 \newblock In {\em 2015 Sensor Data Fusion: Trends, Solutions, Applications
   ({SDF})}, pp. 1--6, New York. IEEE.
@@ -7616,7 +7623,7 @@ Lee, Y. and Kim, W.~C. (2014).
 
 \bibitem[de~Leeuw et~al., 2009]{DeLeeuw2009Isotone}
 de~Leeuw, J., Hornik, K., and Mair, P. (2009).
-\newblock Isotone optimization in {R}: pool-adjacent-violators a lgorithm
+\newblock Isotone optimization in {R}: pool-adjacent-violators algorithm
   ({PAVA}) and active set methods.
 \newblock {\em Journal of Statistical Software}, 32(5):1--24.
 \newblock \href {http://dx.doi.org/10.18637/jss.v032.i05}
@@ -7879,13 +7886,15 @@ Li, K., Pfaff, F., and Hanebeck, U.~D. (2019c).
   for improved nonlinear {B}ingham filtering.
 \newblock In {\em 2019 22th International Conference on Information Fusion
   ({FUSION})}, pp. 1--8, New York. IEEE.
+\newblock \href {http://dx.doi.org/10.23919/fusion43075.2019.9011390}
+  {\path{doi:10.23919/fusion43075.2019.9011390}}.
 
 \bibitem[Li et~al., 2020a]{Li2020Hyperspherical}
 Li, K., Pfaff, F., and Hanebeck, U.~D. (2020a).
 \newblock Hyperspherical unscented particle filter for nonlinear orientation
   estimation.
 \newblock In {\em Proceedings of the 1st Virtual {IFAC} World Congress
-  ({IFAC-V} 2020)}.
+  ({IFAC-V} 2020)}, volume~53 of {\em IFAC-PapersOnLine}, pp. 2347--2353.
 \newblock \href {http://dx.doi.org/10.1016/j.ifacol.2020.12.030}
   {\path{doi:10.1016/j.ifacol.2020.12.030}}.
 
@@ -7935,7 +7944,7 @@ Liao, S., Gavves, E., and Snoek, C. G.~M. (2019).
 \newblock Spherical regression: learning viewpoints, surface normals and {3D}
   rotations on {$n$}-spheres.
 \newblock In {\em Proceedings of the 2019 {IEEE}/{CVF} Conference on Computer
-  Vision and Pattern Recognition ({CVPR})}, New York. IEEE.
+  Vision and Pattern Recognition ({CVPR})}, pp. 9751--9759, New York. IEEE.
 \newblock \href {http://dx.doi.org/10.1109/CVPR.2019.00999}
   {\path{doi:10.1109/CVPR.2019.00999}}.
 
@@ -8059,7 +8068,7 @@ Lo, J. T.-H. and Eshleman, L.~R. (1979a).
 Lo, J. T.-H. and Eshleman, L.~R. (1979b).
 \newblock Exponential {F}ourier densities on {$SO(3)$} and optimal estimation
   and detection for rotational processes.
-\newblock {\em SIAM Journal of Applied Mathematics}, 36(1):73--82.
+\newblock {\em SIAM Journal on Applied Mathematics}, 36(1):73--82.
 \newblock \href {http://dx.doi.org/10.1137/0136007}
   {\path{doi:10.1137/0136007}}.
 
@@ -8434,6 +8443,8 @@ Mardia, K.~V. (1981c).
 \newblock In Taillie, C., Patil, G.~P., and Baldessari, B.~A. (Eds.), {\em
   Statistical Distributions in Scientific Work}, volume~79 of {\em Nato Science
   Series C}, pp. 1--19, Heidelberg. Springer.
+\newblock \href {http://dx.doi.org/10.1007/978-94-009-8555-1_1}
+  {\path{doi:10.1007/978-94-009-8555-1_1}}.
 
 \bibitem[Mardia, 1988a]{Mardia1988Directional}
 Mardia, K.~V. (1988a).
@@ -8503,7 +8514,7 @@ Mardia, K.~V. (2021).
 
 \bibitem[Mardia et~al., 1983]{Mardia1983Response}
 Mardia, K.~V., Bogle, S., and Edwards, R. (1983).
-\newblock The statistics of response slope.
+\newblock Statistics of response slopes.
 \newblock {\em Journal of Applied Physiology}, 54(1):309--313.
 \newblock \href {http://dx.doi.org/10.1152/jappl.1983.54.1.309}
   {\path{doi:10.1152/jappl.1983.54.1.309}}.
@@ -8895,7 +8906,7 @@ Mastrantonio, G., Maruotti, A., and Jona~Lasinio, G. (2015b).
 
 \bibitem[Matthews, 1961]{Matthews1961Nonsense}
 Matthews, G. V.~T. (1961).
-\newblock ``nonsense'' orientation in mallard \emph{{A}ns {P}latyrhynchos} and
+\newblock ``nonsense'' orientation in mallard \emph{{A}nas {P}latyrhynchos} and
   its relation to experiments on bird navigation.
 \newblock {\em Ibis}, 103a:211--230.
 \newblock \href {http://dx.doi.org/10.1111/j.1474-919X.1961.tb02435.x}
@@ -9051,7 +9062,7 @@ Meil{\'a}n-Vila, A., Francisco-Fern{\'a}ndez, M., Crujeiras, R.~M., and
 \bibitem[Meil{\'a}n-Vila et~al., 2021]{MeilanVila2021Nonparametric}
 Meil{\'a}n-Vila, A., Francisco-Fern{\'a}ndez, M., Crujeiras, R.~M., and
   Panzera, A. (2021).
-\newblock Nonparametric multiple regression estimation for circular responses.
+\newblock Nonparametric multiple regression estimation for circular response.
 \newblock {\em Test}, 30(3):650--672.
 \newblock \href {http://dx.doi.org/10.1007/s11749-020-00736-w}
   {\path{doi:10.1007/s11749-020-00736-w}}.
@@ -9417,8 +9428,8 @@ Navarro, A. K.~W., Frellsen, J., and Turner, R.~E. (2017).
 \newblock The multivariate generalised von {M}ises distribution: inference and
   applications.
 \newblock In {\em Proceedings of the Thirty-First {AAAI} Conference on
-  Artificial Intelligence ({AAAI}-17)}, pp. 2394--2400, San Francisco.
-  Association for the Advancement of Artificial Intelligence.
+  Artificial Intelligence ({AAAI}-17)}, volume~31, pp. 2394--2400, San
+  Francisco. Association for the Advancement of Artificial Intelligence.
 \newblock \href {http://dx.doi.org/10.1609/aaai.v31i1.10943}
   {\path{doi:10.1609/aaai.v31i1.10943}}.
 
@@ -9768,7 +9779,7 @@ Papakonstantinou, V. (1979).
 
 \bibitem[Papakonstantinou, 1984]{Papakonstantinou1984Distribution}
 Papakonstantinou, V. (1984).
-\newblock The distribution of the length of {$n$} random unit vectors for a von
+\newblock The distribution of length of {$N$} random unit vectors for a von
   {M}ises population.
 \newblock {\em Statistics \& Probability Letters}, 2(2):111--115.
 \newblock \href {http://dx.doi.org/10.1016/0167-7152(84)90059-2}
@@ -9835,7 +9846,7 @@ Patterson, T.~A., Basson, M., Bravington, M.~V., and Gunn, J.~S. (2009).
 \bibitem[Paula, 1996]{Paula1996Influence}
 Paula, G.~A. (1996).
 \newblock Influence diagnostics in proper dispersion models.
-\newblock {\em The Australian Journal of Statistics}, 38(3):307--316.
+\newblock {\em Australian Journal of Statistics}, 38(3):307--316.
 \newblock \href {http://dx.doi.org/10.1111/j.1467-842x.1996.tb00685.x}
   {\path{doi:10.1111/j.1467-842x.1996.tb00685.x}}.
 
@@ -10165,6 +10176,8 @@ Pfaff, F., Li, K., and Hanebeck, U.~D. (2019b).
   filter.
 \newblock In {\em 2019 22th International Conference on Information Fusion
   ({FUSION})}, pp. 1--8, New York. IEEE.
+\newblock \href {http://dx.doi.org/10.23919/fusion43075.2019.9011318}
+  {\path{doi:10.23919/fusion43075.2019.9011318}}.
 
 \bibitem[Pfaff et~al., 2020a]{Pfaff2020Estimating}
 Pfaff, F., Li, K., and Hanebeck, U.~D. (2020a).
@@ -10188,7 +10201,7 @@ Pfaff, F., Li, K., and Hanebeck, U.~D. (2020c).
 \newblock The spherical grid filter for nonlinear estimation on the unit
   sphere.
 \newblock In {\em Proceedings of the 1st Virtual {IFAC} World Congress
-  ({IFAC-V} 2020)}.
+  ({IFAC-V} 2020)}, volume~53 of {\em IFAC-PapersOnLine}, pp. 2354--2360.
 \newblock \href {http://dx.doi.org/10.1016/j.ifacol.2020.12.031}
   {\path{doi:10.1016/j.ifacol.2020.12.031}}.
 
@@ -10409,6 +10422,8 @@ Puri, M.~L., Rao, J.~S., and Yoon, Y. (1979).
   efficiency comparisons.
 \newblock In Jure{\v{c}}kov{\'a}, J. (Ed.), {\em Contributions to Statistics},
   pp. 197--209. Reidel, Dordrecht.
+\newblock \href {http://dx.doi.org/10.1007/978-94-009-9362-4_18}
+  {\path{doi:10.1007/978-94-009-9362-4_18}}.
 
 \bibitem[Purkayastha, 1991]{Purkayastha1991Rotationally}
 Purkayastha, S. (1991).
@@ -10728,7 +10743,7 @@ Rivest, L.-P. (1984b).
 
 \bibitem[Rivest, 1986]{Rivest1986Modified}
 Rivest, L.-P. (1986).
-\newblock Modified {K}ent's statistics for testing the goodness-of-fit of the
+\newblock Modified {K}ent's statistics for testing goodness of fit for the
   {F}isher distribution in small concentrated samples.
 \newblock {\em Statistics \& Probability Letters}, 4(1):1--4.
 \newblock \href {http://dx.doi.org/10.1016/0167-7152(86)90028-3}
@@ -11156,6 +11171,8 @@ Sarma, Y.~R. and Jammalamadaka, S.~R. (1993).
 \newblock Circular regression.
 \newblock In Matusita, K., Puri, M.~L., and Hayakawa, T. (Eds.), {\em
   Statistical Sciences and Data Analysis}, pp. 109--128, Utrecht. VSP.
+\newblock \href {http://dx.doi.org/10.1515/9783112318867-012}
+  {\path{doi:10.1515/9783112318867-012}}.
 
 \bibitem[Sau and Rodriguez, 2018]{Sau2018Minimum}
 Sau, M.~F. and Rodriguez, D. (2018).
@@ -11340,8 +11357,8 @@ Schmidt-Koenig, K. (1958).
 
 \bibitem[Schmidt-Koenig, 1963]{SchmidtKoenig1963Role}
 Schmidt-Koenig, K. (1963).
-\newblock On the role of the loft, the distance and the site of release in
-  pigeon homing (the ``cross-loft experiment'').
+\newblock On the role of the loft, the distance and site of release in pigeon
+  homing (the ``cross-loft experiment'').
 \newblock {\em Biological Bulletin}, 125(1):154--164.
 \newblock \href {http://dx.doi.org/10.2307/1539298}
   {\path{doi:10.2307/1539298}}.
@@ -11629,7 +11646,7 @@ Sherman, B. (1950).
 
 \bibitem[Shieh and Johnson, 2005]{Shieh2005Inference}
 Shieh, G.~S. and Johnson, R.~A. (2005).
-\newblock Inference based on a bivariate distribution with von {M}ises
+\newblock Inferences based on a bivariate distribution with von {M}ises
   marginals.
 \newblock {\em Annals of the Institute of Statistical Mathematics},
   57(4):789--802.
@@ -11654,7 +11671,7 @@ Shieh, G.~S., Zheng, S., Johnson, R.~A., Chang, Y.-F., Shimizu, K., Wang,
 Shimatani, I.~K., Yoda, K., Katsumata, N., and Sato, K. (2012).
 \newblock Toward the quantification of a conceptual framework for movement
   ecology using circular statistical modeling.
-\newblock {\em PLOS One}, 7(11):e50309.
+\newblock {\em PLOS ONE}, 7(11):e50309.
 \newblock \href {http://dx.doi.org/10.1371/journal.pone.0050309}
   {\path{doi:10.1371/journal.pone.0050309}}.
 
@@ -12078,8 +12095,8 @@ Stephens, M.~A. (1965c).
 
 \bibitem[Stephens, 1967]{Stephens1967Tests}
 Stephens, M.~A. (1967).
-\newblock Tests for the dispersion and the modal vector of a distribution on a
-  sphere.
+\newblock Tests for the dispersion and for the modal vector of a distribution
+  on a sphere.
 \newblock {\em Biometrika}, 54(1/2):211--223.
 \newblock \href {http://dx.doi.org/10.2307/2333864}
   {\path{doi:10.2307/2333864}}.
@@ -12110,6 +12127,8 @@ Stephens, M.~A. (1969c).
 Stephens, M.~A. (1969d).
 \newblock Techniques for directional data.
 \newblock Technical report, Department of Statistics, Stanford University.
+\newblock \href {http://dx.doi.org/10.21236/ad0697287}
+  {\path{doi:10.21236/ad0697287}}.
 
 \bibitem[Stephens, 1969e]{Stephens1969TestsRandomness}
 Stephens, M.~A. (1969e).
@@ -12974,6 +12993,8 @@ Watson, G.~S. (1981).
 \newblock In Lidl, R. (Ed.), {\em Papers in Algebra, Analysis and Statistics},
   volume~9 of {\em Contemporary Mathematics}, pp. 187--205. American
   Mathematical Society, Providence.
+\newblock \href {http://dx.doi.org/10.1090/conm/009/655980}
+  {\path{doi:10.1090/conm/009/655980}}.
 
 \bibitem[Watson, 1982a]{Watson1982Distributions}
 Watson, G.~S. (1982a).
@@ -13211,7 +13232,7 @@ Wells, M.~T. and SenGupta, A. (Eds.) (2011).
 
 \bibitem[Wheeler and Watson, 1964]{Wheeler1964DistributionFree}
 Wheeler, S. and Watson, G.~S. (1964).
-\newblock A distribution-free two-sample test on the circle.
+\newblock A distribution-free two-sample test on a circle.
 \newblock {\em Biometrika}, 51(1/2):256--257.
 \newblock \href {http://dx.doi.org/10.2307/2334214}
   {\path{doi:10.2307/2334214}}.
@@ -13427,7 +13448,7 @@ Yang, M.-S., Chang-Chien, S.-J., and Kuo, H.-C. (2014).
 \newblock On mean shift clustering for directional data on a hypersphere.
 \newblock In Rutkowski, L., Korytkowski, M., Scherer, R., Tadeusiewicz, R.,
   Zadeh, L.~A., and Zurada, J.~M. (Eds.), {\em Artificial Intelligence and Soft
-  Computing}, volume 8468 of {\em Lecture Notes in Compututer Scence}, pp.
+  Computing}, volume 8468 of {\em Lecture Notes in Computer Science}, pp.
   809--818, Cham. Springer.
 \newblock \href {http://dx.doi.org/10.1007/978-3-319-07176-3_70}
   {\path{doi:10.1007/978-3-319-07176-3_70}}.
@@ -13574,7 +13595,7 @@ Zhang, Z., Klassen, E., and Srivastava, A. (2019).
 
 \bibitem[Zhao and Wu, 2001]{Zhao2001Central}
 Zhao, L. and Wu, C. (2001).
-\newblock Central limit theorem for integrated squared error of kernel
+\newblock Central limit theorem for integrated square error of kernel
   estimators of spherical density.
 \newblock {\em Science in China Series A: Mathematics}, 44(4):474--483.
 \newblock \href {http://dx.doi.org/10.1007/bf02881884}
@@ -13583,7 +13604,7 @@ Zhao, L. and Wu, C. (2001).
 \bibitem[Zhao and Konishi, 1997]{Zhao1997Limit}
 Zhao, Y. and Konishi, S. (1997).
 \newblock Limit distributions of multivariate kurtosis and moments under
-  {W}atson rotationally symmetric distributions.
+  {W}atson rotational symmetric distributions.
 \newblock {\em Statistics \& Probability Letters}, 32(3):291--299.
 \newblock \href {http://dx.doi.org/10.1016/s0167-7152(96)00086-7}
   {\path{doi:10.1016/s0167-7152(96)00086-7}}.

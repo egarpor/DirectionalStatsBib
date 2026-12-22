@@ -67,7 +67,7 @@ These keys are misspelled. `keymap-v1-v2.csv` already renames them correctly.
 | Pizer2020, Zhang2013 | `Fletcher, T.` | `Fletcher, P. T.` (judgement call) | APPLIED 2026-12-22: `Fletcher, Tom` in Pizer2020 and `Fletcher, P. Thomas` in Zhang2013, whose PDF prints "P. Thomas Fletcher" |
 | Zernkie1928 | `Radakovic, T.` | `Radakovi{\'c}, T.` (judgement call) | Wikipedia uses the accent; Springer prints Radakovic |
 
-## Found while checking the full names (2026-12-22, NOT applied)
+## Found while checking the full names (2026-12-22, NOT applied unless marked APPLIED)
 
 Keys are v2.0 keys. "Opened" means that the source was opened again after the agent reported it; the others are as reported by the agents.
 
@@ -85,9 +85,9 @@ Keys are v2.0 keys. "Opened" means that the source was opened again after the ag
 | Banerjee2009Text | `Dhillon, Inderjit S.` | `Dhillon, Inderjit` | the table of contents prints "Inderjit Dhillon" |
 | Oliveira2013NonparametricDensity | `Oliveira, Mar{\'i}a` | `Oliveira P{\'e}rez, Mar{\'i}a` | thesis record |
 | Shimizu2013Directional | `Wang, Min-Zhen` | `Wang, Minzhen` | opened: the English byline of the PDF prints "Minzhen Wang" |
-| Collett1981Discriminating | title: "wrappped" | "wrapped" | typo |
+| Collett1981Discriminating | title: "wrappped" | "wrapped" | APPLIED 2026-12-22: typo |
 | Kent2017AnglesOnly | title: "discrimination analysis" | "discriminant analysis" | university repository record |
-| Chikuse1995Large | title: "of the test for uniformity" | "of tests for uniformity" | local PDF |
+| Chikuse1995Large | title: "of the test for uniformity" | "of tests for uniformity" | APPLIED 2026-12-22: local PDF |
 
 ## Bib vs. Crossref author discrepancies, validated against the bylines (APPLIED 2026-10-04, except as noted)
 
